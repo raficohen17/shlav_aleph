@@ -10,11 +10,16 @@ test('normalizeText strips nikud, punctuation and spaces', () => {
   assert.equal(g.normalizeText('"שורש"'), 'שורש');
 });
 
-test('parseNumber accepts only whole numbers', () => {
+test('parseNumber accepts whole, negative and decimal numbers', () => {
   assert.equal(g.parseNumber(' 47 '), 47);
   assert.equal(g.parseNumber('0'), 0);
-  assert.equal(g.parseNumber('4.5'), null);
-  assert.equal(g.parseNumber('-3'), null);
+  assert.equal(g.parseNumber('4.5'), 4.5);
+  assert.equal(g.parseNumber('16,2'), 16.2);
+  assert.equal(g.parseNumber('-3'), -3);
+  assert.equal(g.parseNumber('\u200e-108'), -108);
+  assert.equal(g.parseNumber('\u22128'), -8);
+  assert.equal(g.parseNumber('50,000'), 50000);
+  assert.equal(g.parseNumber('4-'), null);
   assert.equal(g.parseNumber('ארבע'), null);
   assert.equal(g.parseNumber(''), null);
 });
@@ -42,18 +47,33 @@ test('testIdFromFile', () => {
   assert.deepEqual(g.testIdFromFile('test_3.html'), { id: '3', stage: 'A', track: 'g2a' });
   assert.deepEqual(g.testIdFromFile('test_b7.html'), { id: 'b7', stage: 'B', track: 'g2b' });
   assert.deepEqual(g.testIdFromFile('test_g3b2.html'), { id: 'g3b2', stage: 'B', track: 'g3b' });
+  assert.deepEqual(g.testIdFromFile('test_g6t5.html'), { id: 'g6t5', stage: 'G6', track: 'g6' });
   assert.equal(g.testIdFromFile('test_g3a2.html'), null);
   assert.equal(g.testIdFromFile('reference_b.html'), null);
+});
+
+test('open answers: negative, decimal and clock-time keys', () => {
+  const neg = g.expectedAnswer('\u200e-8', '', false);
+  assert.ok(g.isCorrect(neg, '-8'));
+  assert.ok(!g.isCorrect(neg, '8'));
+  const dec = g.expectedAnswer('16.2', '', false);
+  assert.ok(g.isCorrect(dec, '16.2') && g.isCorrect(dec, '16,2'));
+  const time = g.expectedAnswer('21:47', '', false);
+  assert.ok(g.isCorrect(time, '21:47'));
+  assert.ok(!g.isCorrect(time, '21:57'));
+  assert.equal(g.parseTime('9:75'), null);
 });
 
 test('testLabel names the grade, stage and number', () => {
   assert.equal(g.testLabel('4'), "כיתה ב' · שלב א' · מבחן 4");
   assert.equal(g.testLabel('b4'), "כיתה ב' · שלב ב' · מבחן 4");
   assert.equal(g.testLabel('g3b12'), "כיתה ג' · שלב ב' · מבחן 12");
+  assert.equal(g.testLabel('g6t2'), "כיתה ו' · מבחן קבלה לחטיבה · מבחן 2");
   assert.equal(g.parseTestId('x1'), null);
 });
 
 test('partLabel groups stage A by subject and stage B by part number', () => {
+  assert.equal(g.partLabel('פרק 4: היגיון'), 'פרק 4');
   assert.equal(g.partLabel('חֵלֶק רִאשׁוֹן: קִטְעֵי קְרִיאָה'), 'הבנת הנקרא');
   assert.equal(g.partLabel('חֵלֶק שֵׁנִי: שְׁאֵלוֹת בְּחֶשְׁבּוֹן'), 'חשבון');
   assert.equal(g.partLabel('חֵלֶק 4: מָה הַמִּסְפָּר הֶחָסֵר?'), 'חלק 4');
@@ -114,7 +134,7 @@ test('all tests have a gradable answer key', () => {
       const accept = (/data-accept="([^"]*)"/.exec(m[1]) || [])[1] || '';
       const isMc = /class="(opts|fig-opts)/.test(m[0]);
       const e = g.expectedAnswer(rows[i], accept, isMc);
-      if (!isMc && !accept) assert.equal(e.type, 'num', `${f} item ${i + 1}: open item without data-accept must have a number key, got "${rows[i]}"`);
+      if (!isMc && !accept) assert.ok(['num', 'time'].includes(e.type), `${f} item ${i + 1}: open item without data-accept must have a number or clock-time key, got "${rows[i]}"`);
     });
   }
 });

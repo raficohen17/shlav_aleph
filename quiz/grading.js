@@ -15,11 +15,28 @@
       .trim();
   }
 
-  /** A whole non-negative number typed by the child, or null if it is not one. */
+  const BIDI = /[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g;
+
+  /** Text without direction marks, with the Unicode minus as "-" (keys are written RTL, e.g. "\u200e-8"). */
+  function cleanNumberText(text) {
+    return String(text || '').replace(BIDI, '').replace(/[\u2212\u2013]/g, '-').trim();
+  }
+
+  /**
+   * A number typed by the child, or null if it is not one: whole, negative (-8) or decimal (16.2 / 16,2);
+   * a comma before exactly three digits is a thousands separator (50,000).
+   */
   function parseNumber(text) {
-    const s = String(text || '').trim();
-    if (!/^\d{1,4}$/.test(s)) return null;
+    let s = cleanNumberText(text).replace(/\s+/g, '');
+    s = /^-?\d{1,3}(,\d{3})+$/.test(s) ? s.replace(/,/g, '') : s.replace(',', '.');
+    if (!/^-?\d{1,7}(\.\d{1,3})?$/.test(s)) return null;
     return Number(s);
+  }
+
+  /** Minutes since midnight of a clock time such as "21:47", or null. */
+  function parseTime(text) {
+    const m = /^(\d{1,2}):(\d{2})$/.exec(cleanNumberText(text));
+    return m && Number(m[2]) < 60 ? Number(m[1]) * 60 + Number(m[2]) : null;
   }
 
   /** Parse a data-accept rule such as "range:0-4", "gt:26,le:80", "mult:5,lt:40", "words:a|b". */
@@ -48,7 +65,7 @@
       case 'ge': return n >= check.value;
       case 'lt': return n < check.value;
       case 'le': return n <= check.value;
-      case 'eq': return n === check.value;
+      case 'eq': return Math.abs(n - check.value) < 1e-9;
       case 'mult': return n % check.value === 0;
       case 'even': return n % 2 === 0;
       default: return false;
@@ -75,7 +92,9 @@
         ? { type: 'word', words: rule.words, display: text }
         : { type: 'num', checks: rule.checks, display: text };
     }
-    const num = /^\d+/.exec(text);
+    const time = /^\d{1,2}:\d{2}/.exec(cleanNumberText(text));
+    if (time) return { type: 'time', value: parseTime(time[0]), display: text };
+    const num = /^-?\d+(\.\d+)?/.exec(cleanNumberText(text));
     if (num) return { type: 'num', checks: [{ op: 'eq', value: Number(num[0]) }], display: text };
     return { type: 'word', words: [normalizeText(text)], display: text };
   }
@@ -84,6 +103,7 @@
   function isCorrect(expected, response) {
     if (response == null || String(response).trim() === '') return false;
     if (expected.type === 'mc') return response === expected.letter;
+    if (expected.type === 'time') return parseTime(response) === expected.value;
     if (expected.type === 'num') {
       const n = parseNumber(response);
       return n !== null && expected.checks.every((c) => passesCheck(c, n));
@@ -93,14 +113,16 @@
 
   /**
    * The practice tracks, in display order. A test id is the track prefix + its number:
-   * "3" → grade 2 stage A, "b3" → grade 2 stage B, "g3b3" → grade 3 stage B.
+   * "3" → grade 2 stage A, "b3" → grade 2 stage B, "g3b3" → grade 3 stage B, "g6t3" → grade 6 entrance test.
+   * minutes: the real test's length, shown as a limit by the quiz (0 = elapsed time only).
    */
   const TRACKS = [
-    { key: 'g2a', prefix: '', grade: "כיתה ב'", stage: "שלב א'", timed: true },
-    { key: 'g2b', prefix: 'b', grade: "כיתה ב'", stage: "שלב ב'", timed: false },
-    { key: 'g3b', prefix: 'g3b', grade: "כיתה ג'", stage: "שלב ב'", timed: false },
+    { key: 'g2a', prefix: '', grade: "כיתה ב'", stage: "שלב א'", minutes: 40 },
+    { key: 'g2b', prefix: 'b', grade: "כיתה ב'", stage: "שלב ב'", minutes: 0 },
+    { key: 'g3b', prefix: 'g3b', grade: "כיתה ג'", stage: "שלב ב'", minutes: 0 },
+    { key: 'g6', prefix: 'g6t', grade: "כיתה ו'", stage: "מבחן קבלה לחטיבה", minutes: 90 },
   ];
-  const ID_RE = /^(g3b|b)?(\d+)$/;
+  const ID_RE = /^(g3b|g6t|b)?(\d+)$/;
 
   /** {track, num} of a test id such as "g3b2", or null. */
   function parseTestId(id) {
@@ -111,10 +133,10 @@
 
   /** "test_3.html" → {id:"3", stage:"A", track:"g2a"}; "test_g3b3.html" → {id:"g3b3", stage:"B", track:"g3b"}; else null. */
   function testIdFromFile(name) {
-    const m = /^test_((?:g3b|b)?\d+)\.html$/.exec(String(name || ''));
+    const m = /^test_((?:g3b|g6t|b)?\d+)\.html$/.exec(String(name || ''));
     if (!m) return null;
     const { track } = parseTestId(m[1]);
-    return { id: m[1], stage: track.key === 'g2a' ? 'A' : 'B', track: track.key };
+    return { id: m[1], stage: { g2a: 'A', g6: 'G6' }[track.key] || 'B', track: track.key };
   }
 
   /** Full name of a test: "כיתה ג' · שלב ב' · מבחן 2". */
@@ -123,11 +145,11 @@
     return p ? p.track.grade + ' · ' + p.track.stage + ' · מבחן ' + p.num : 'מבחן ' + id;
   }
 
-  /** The score group of a part heading: stage A "reading"/"math" by its h2, stage B the part number. */
+  /** The score group of a part heading: stage A "reading"/"math" by its h2, stage B "חלק N", grade 6 "פרק N". */
   function partLabel(headingText) {
     const t = String(headingText || '').replace(NIKUD, '');
-    const part = /חלק\s*(\d+)/.exec(t);
-    if (part) return 'חלק ' + part[1];
+    const part = /(חלק|פרק)\s*(\d+)/.exec(t);
+    if (part) return part[1] + ' ' + part[2];
     return /חשבון/.test(t) ? 'חשבון' : 'הבנת הנקרא';
   }
 
@@ -138,7 +160,7 @@
   }
 
   const api = {
-    normalizeText, parseNumber, parseRule, expectedAnswer, isCorrect, formatTime,
+    normalizeText, parseNumber, parseTime, parseRule, expectedAnswer, isCorrect, formatTime,
     TRACKS, parseTestId, testIdFromFile, testLabel, partLabel, LETTERS,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
