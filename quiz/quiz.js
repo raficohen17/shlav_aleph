@@ -5,13 +5,12 @@
 
   const G = window.ShlavGrading;
   const TESTS = window.SHLAV_TESTS || [];
-  // a timed track (grade 2 stage A) shows the real test's ~40 minutes; stage B shows elapsed time only
-  const STAGE_A_LIMIT = 40 * 60;
+  // a track with minutes > 0 shows the real test's length as a limit; the others show elapsed time only
   const OPTION = 'ol.opts li, .fig-opts .fo';
   const QUESTION = '.q:not(.cell)'; // stage B marks the "?" figure cell with class q too
   const $ = (sel, el = document) => el.querySelector(sel);
   const trackOf = (test) => (G.parseTestId(test.id) || { track: G.TRACKS[0] }).track;
-  const limitOf = (test) => (trackOf(test).timed ? STAGE_A_LIMIT : Infinity);
+  const limitOf = (test) => (trackOf(test).minutes ? trackOf(test).minutes * 60 : Infinity);
 
   const ui = {
     picker: $('#picker'), list: $('#test-list'), runner: $('#runner'), paper: $('#paper'),
@@ -104,7 +103,9 @@
         input.className = 'answer-input' + (isWord ? ' word' : '');
         input.type = 'text';
         input.autocomplete = 'off';
-        input.setAttribute('inputmode', isWord ? 'text' : 'numeric');
+        // grade 6 answers can be negative or decimal: a full keyboard, so the keypad never hints at the sign
+        const fullKeyboard = isWord || trackOf(test).key === 'g6';
+        input.setAttribute('inputmode', fullKeyboard ? 'text' : 'numeric');
         input.setAttribute('aria-label', 'תשובה לשאלה');
         input.dir = isWord ? 'rtl' : 'ltr';
         if (blank) blank.replaceWith(input); else q.appendChild(input);
@@ -225,7 +226,7 @@
     ui.summary.innerHTML =
       '<h2>תוצאה: ' + total + ' מתוך ' + current.items.length + '</h2>' +
       '<p>' + parts.map(([name, v]) => escapeHtml(name) + ': ' + v[0] + '/' + v[1]).join(' · ') +
-      ' · זמן: ' + G.formatTime(current.elapsed) + (over ? ' (יותר מ-' + STAGE_A_LIMIT / 60 + ' דקות)' : '') + '</p>' +
+      ' · זמן: ' + G.formatTime(current.elapsed) + (over ? ' (יותר מ-' + trackOf(current.test).minutes + ' דקות)' : '') + '</p>' +
       '<p class="hint">ליד כל שאלה מופיעים התשובה הנכונה, הסבר וטריק. כדאי לעבור דווקא על השאלות שסומנו ✗.</p>';
     ui.summary.hidden = false;
     ui.submit.disabled = true;
@@ -285,7 +286,7 @@
   }
 
   function route() {
-    const test = /^#test-((?:g3b|b)?\d+)$/.exec(location.hash);
+    const test = /^#test-((?:g3b|g6t|b)?\d+)$/.exec(location.hash);
     const track = /^#track-(\w+)$/.exec(location.hash);
     if (test) { ui.submit.disabled = false; startTest(test[1]); } else showPicker(track ? track[1] : null);
   }

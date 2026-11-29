@@ -17,13 +17,13 @@ OUT = ROOT / "quiz" / "tests-data.js"
 
 
 # test id prefix → (track key, stage), in display order (mirrors TRACKS in quiz/grading.js)
-TRACKS = {"": ("g2a", "A"), "b": ("g2b", "B"), "g3b": ("g3b", "B")}
+TRACKS = {"": ("g2a", "A"), "b": ("g2b", "B"), "g3b": ("g3b", "B"), "g6t": ("g6", "G6")}
 TRACK_ORDER = list(TRACKS)
 
 
 def test_key(path: pathlib.Path):
     """Sort and id key: test_3.html → (0, 3, "3"); test_b3.html → (1, 3, "b3"); test_g3b3.html → (2, 3, "g3b3")."""
-    match = re.fullmatch(r"test_(g3b|b)?(\d+)\.html", path.name)
+    match = re.fullmatch(r"test_(g3b|g6t|b)?(\d+)\.html", path.name)
     if not match:
         return None
     prefix = match.group(1) or ""
