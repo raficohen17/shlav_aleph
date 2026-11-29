@@ -99,6 +99,8 @@
 5. **בעיות בחשבון** – רובן פתוחות: אחוזים, מהירות, הספק, ממוצע, יחס, שטח, גילים, "חילזון", עמודים וחיתוכים, פעולות מומצאות.
 6. **צורות** – 2–3 כללים בבת אחת, ריבועים לטיניים, שקפים, אנלוגיות צורניות, "החסר באמצע", תנועה ברשת.
 
+**על מה מבוססים:** ההדגמה הרשמית של משרד החינוך לכיתות ו'–ט' (38 שאלות ב-6 פרקים, בעברית ובערבית) ופורטל ההורים – לפרקים, לסוגי השאלות ולפורמט; דוגמאות החינם של אתרי ההכנה (נועם, IQute, הפרופסור, לומדניה, גאונצ'יק) – לנושאים נוספים ולרמת הקושי. אף שאלה לא הועתקה. מה ידוע ומה הוחלט על ידינו, ואיך נכתב ונבדק כל מבחן: [docs/stage_g6/HOW_MADE.md](docs/stage_g6/HOW_MADE.md).
+
 **איך נבדקו:** תוכנית מחייבת ([docs/stage_g6/test_plan.md](docs/stage_g6/test_plan.md)) עם 80 סדרות ו-80 כללי צורות שלא חוזרים; כל שאלת היגיון הוכחה בסקריפט שיש לה פתרון אחד; פתרון עיוור ובדיקת ציורים לכל מבחן, תיקון, סריקת כפילויות בין המבחנים (168 זוגות אנלוגיה שונים), וסבב עיוור סופי. פירוט: [docs/stage_g6/review_g6.md](docs/stage_g6/review_g6.md). נושאים וטריקים: [docs/stage_g6/topics_g6.md](docs/stage_g6/topics_g6.md).
 
 ## מבחן אונליין
@@ -115,8 +117,8 @@ quiz/       בוחן מקוון: quiz.js, grading.js, quiz.css, tests-data.js (�
 test/       בדיקות יחידה (node --test)
 pdf/        ה-PDF המוכנים להדפסה
 template/   style.css, מבחן ייחוס, גופן סמלים (OFL)
-scripts/    render.sh (HTML→PDF), build_quiz_data.py, dump.py, dupcheck.py; stage_b/: make_plan.py, originality.py, blind_pages.sh; stage_b_g3/: make_plan_g3.py; stage_g6/: make_plan_g6.py, compare_blind.py, dupscan.py
-docs/       שלב א': נושאים וטריקים, מפרט המחולל, הקצאות, כיסוי, בדיקות איכות; stage_b/: אותו דבר לשלב ב'; stage_b_g3/: לכיתה ג'; stage_g6/: לכיתה ו'
+scripts/    render.sh (HTML→PDF), build_quiz_data.py, dump.py, dupcheck.py; stage_b/: make_plan.py, originality.py, blind_pages.sh; stage_b_g3/: make_plan_g3.py; stage_g6/: make_plan_g6.py, compare_blind.py, dupscan.py, checks/ (הוכחות פתרון יחיד)
+docs/       שלב א': נושאים וטריקים, מפרט המחולל, הקצאות, כיסוי, בדיקות איכות; stage_b/: אותו דבר לשלב ב'; stage_b_g3/: לכיתה ג'; stage_g6/: לכיתה ו' (כולל HOW_MADE.md וההוראות לסוכנים)
 ```
 
 ## איך נוצרו / איך מייצרים עוד
