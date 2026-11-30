@@ -17,7 +17,7 @@
     picker: $('#picker'), list: $('#test-list'), runner: $('#runner'), paper: $('#paper'),
     title: $('#run-title'), timer: $('#timer'), progress: $('#progress'), instant: $('#instant'),
     submit: $('#submit'), restart: $('#restart'), back: $('#back'), pdf: $('#pdf-link'),
-    summary: $('#summary'), all: $('#all-tests'), fill: $('#progress-fill'), submit2: $('#submit-bottom'), menu: $('.menu'),
+    summary: $('#summary'), all: $('#all-tests'), resume: $('#picker .resume-link'), fill: $('#progress-fill'), submit2: $('#submit-bottom'), menu: $('.menu'),
   };
 
   let current = null; // { test, items, startedAt, submitted, timerId }
@@ -42,6 +42,7 @@
   // onlyTrack: a track key from "#track-<key>" shows that track alone
   function renderPicker(onlyTrack) {
     ui.list.innerHTML = '';
+    let resume = null; // the latest unfinished test
     G.TRACKS.filter((tr) => !onlyTrack || tr.key === onlyTrack).forEach((tr) => {
       const tests = TESTS.filter((t) => trackOf(t).key === tr.key);
       if (!tests.length) return;
@@ -56,13 +57,17 @@
         const li = document.createElement('li');
         li.className = 'pick';
         li.dataset.t = tr.key;
-        const status = saved ? (saved.submitted ? 'נבדק' : 'בהתקדמות') : '';
+        const n = saved && Array.isArray(saved.answers) ? saved.answers.filter((x) => x != null && String(x).trim() !== '').length : 0;
+        const status = !saved ? '' : saved.submitted ? '<span class="pick-status done">✓ נבדק</span>' : n ? '<span class="pick-status">' + n + '/' + t.questions + ' בהתקדמות</span>' : '';
+        if (saved && !saved.submitted && n && (!resume || saved.startedAt > resume.at)) resume = { at: saved.startedAt, t };
         li.innerHTML =
           '<a class="pick-btn" href="#test-' + t.id + '"><span class="pick-num">מבחן ' + G.parseTestId(t.id).num + '</span>' +
-          '<span class="pick-meta">' + t.questions + ' שאלות' + (status ? ' · ' + status : '') + '</span></a>';
+          '<span class="pick-meta">' + t.questions + ' שאלות</span>' + status + '</a>';
         ui.list.appendChild(li);
       });
     });
+    ui.resume.hidden = !resume;
+    if (resume) { ui.resume.href = '#test-' + resume.t.id; ui.resume.textContent = 'להמשיך: ' + G.testLabel(resume.t.id) + ' ←'; }
     ui.all.hidden = !onlyTrack;
     document.querySelectorAll('.chips a[data-track]').forEach((a) => {
       if (a.dataset.track === onlyTrack) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
