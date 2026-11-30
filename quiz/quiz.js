@@ -46,7 +46,7 @@
       const head = document.createElement('li');
       head.className = 'pick-stage';
       head.id = 'track-' + tr.key;
-      head.textContent = tr.grade + ' · ' + tr.stage;
+      head.innerHTML = '<h2>' + tr.grade + ' · ' + tr.stage + '</h2>';
       ui.list.appendChild(head);
       tests.forEach((t) => {
         const saved = load(t.id);
@@ -60,6 +60,9 @@
       });
     });
     ui.all.hidden = !onlyTrack;
+    document.querySelectorAll('.chips a[data-track]').forEach((a) => {
+      if (a.dataset.track === onlyTrack) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
   }
 
   // ---------- building a test ----------
@@ -133,6 +136,8 @@
     ui.paper.innerHTML = '';
     ui.paper.appendChild(built.root);
     ui.title.textContent = G.testLabel(test.id);
+    ui.back.textContent = 'מבחני ' + trackOf(test).grade + ' · ' + trackOf(test).stage;
+    document.body.classList.add('running');
     ui.pdf.href = test.pdf;
     ui.summary.hidden = true;
     ui.summary.innerHTML = '';
@@ -274,13 +279,14 @@
     ui.submit.disabled = false;
     startTest(id);
   });
-  ui.back.addEventListener('click', () => { location.hash = ''; });
+  ui.back.addEventListener('click', () => { location.hash = current ? '#track-' + trackOf(current.test).key : ''; });
 
   function showPicker(onlyTrack) {
     stopTimer();
     current = null;
     ui.runner.hidden = true;
     ui.picker.hidden = false;
+    document.body.classList.remove('running');
     ui.submit.disabled = false;
     renderPicker(onlyTrack);
   }
