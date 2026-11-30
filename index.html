@@ -72,9 +72,6 @@ footer{margin-top:32px;color:var(--muted);font-size:.9rem}
 .tests.compact{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
 .card.mini{padding:12px 14px}
 .card.mini .btn{min-height:40px;padding:0 10px}
-details.who{margin:0 0 8px}
-details.who summary{cursor:pointer;font-weight:700;min-height:28px}
-details.who ul{margin-top:8px}
 .disclaimer{background:var(--accent-soft);border-inline-start:4px solid var(--mark);border-radius:10px;padding:12px 16px;margin:0 0 22px;font-size:.95rem}
 .topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   border-bottom:1px solid var(--line);margin:-24px calc(-1*max(16px,env(safe-area-inset-left,0px))) 20px;padding:8px max(16px,env(safe-area-inset-left,0px))}
@@ -109,6 +106,20 @@ section[data-t] .card{border-top:4px solid var(--t)}
 .chip[aria-current="true"][data-t]{background:var(--t);border-color:var(--t);color:#fff}
 .chip[aria-current="true"][data-t]::before{background:#fff}
 .disclaimer{background:var(--surface);border:1px dashed var(--line);border-inline-start:4px solid var(--mark)}
+
+/* v04 information: trust row, facts strip, short AI note */
+.lead{font-size:1.08rem;color:var(--ink);opacity:.85}
+.trust{list-style:none;padding:0;margin:-8px 0 22px;display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:.93rem}
+.trust li::before{content:"✓";color:var(--accent);font-weight:700;margin-inline-end:6px}
+.note-ai{margin:-6px 0 8px;color:var(--muted);font-size:.9rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:0 0 16px;padding:0}
+.facts div{background:var(--t-soft,var(--accent-soft));border-radius:14px;padding:10px 14px}
+.facts dt{font:600 .8rem var(--f-num);color:var(--t,var(--accent));letter-spacing:.02em}
+.facts dd{margin:2px 0 0;font-size:.95rem;line-height:1.45}
+.about p{margin:0 0 10px}
+.more{margin:-6px 0 16px}
+.more summary{cursor:pointer;font-weight:700;color:var(--t,var(--accent));min-height:32px}
+.more ul{margin:6px 0 0;padding-inline-start:20px}
 </style>
 </head>
 <body>
@@ -122,7 +133,10 @@ section[data-t] .card{border-top:4px solid var(--t)}
 </header>
 <main id="top">
   <h1>מבחני תרגול למחוננים</h1>
-  <p class="lead">מבחני תרגול מקוריים בעברית (מנוקדים לכיתה ב', ניקוד חלקי לכיתה ג', בלי ניקוד לכיתה ו'), במבנה של המבחנים הרשמיים של משרד החינוך – להדפסה (PDF) או לפתרון אונליין בדפדפן, עם ציון, פתרונות, הסבר וטריק לכל שאלה.</p>
+  <p class="lead">מבחני תרגול מקוריים במבנה של מבחני המחוננים של משרד החינוך – לפתרון אונליין עם ציון והסבר, או להדפסה.</p>
+  <ul class="trust" aria-label="מה מקבלים">
+    <li>32 מבחנים, 4 מסלולים</li><li>ציון, פתרון וטריק לכל שאלה</li><li>חינם, בלי הרשמה, שום דבר לא נשלח</li>
+  </ul>
 
   <nav class="tracks" aria-label="בחירת מבחן">
     <p class="tracks-q">לאיזה מבחן מתכוננים?</p>
@@ -132,25 +146,15 @@ section[data-t] .card{border-top:4px solid var(--t)}
     <a class="track" href="#g6" data-t="g6" data-letter="ו"><span class="t-grade">כיתה ו'</span><span class="t-stage">מבחן קבלה לתוכנית מחוננים בחטיבה</span><span class="t-meta">ממוחשב, 6 פרקים, 90 דקות · 8 מבחנים</span></a>
   </nav>
 
-  <aside class="disclaimer" role="note" aria-label="הבהרה">
-    <strong>הבהרה:</strong> זהו פרויקט תחביב, שנועד להדגים איך אפשר להשתמש במודלי שפה (LLM) כדי ליצור עזרי למידה.
-    המבחנים נוצרו בעזרת בינה מלאכותית ונבדקו, אבל ייתכנו בהם טעויות (גם בניקוד).
-    אין זה חומר רשמי של משרד החינוך, ואין לו קשר לגוף הבוחן. השימוש בחומרים הוא על אחריות המשתמש בלבד, ואני לא לוקח אחריות על התוכן, על נכונותו או על כל תוצאה של השימוש בו.
-  </aside>
+  <p class="note-ai">פרויקט תחביב, לא חומר רשמי. המבחנים נכתבו בעזרת בינה מלאכותית ונבדקו, אבל ייתכנו טעויות. <a href="#about">עוד על האתר</a></p>
 
-  <details class="panel who">
-    <summary>מי ניגש לאיזה מבחן?</summary>
-    <ul>
-      <li><strong>כיתה ב':</strong> כל התלמידים נבחנים ב<strong>שלב א'</strong> בבית הספר (בדצמבר). כ-15% מופנים ל<strong>שלב ב'</strong> – מבחן האיתור, במרכז בחינה (מרץ–אפריל).</li>
-      <li><strong>כיתה ג':</strong> מתשפ"ה אפשר להיבחן לראשונה בכיתה ב' <em>או</em> בכיתה ג', ומשרד החינוך ממליץ על כיתה ג'. בכיתה ג' ההורים מגישים בקשה בפורטל ההורים, והילד ניגש ישר ל<strong>שלב ב'</strong>.</li>
-      <li><strong>כיתה ו' (לקראת חטיבת הביניים):</strong> מבחן נפרד, <strong>ממוחשב</strong>, לכל מי שרוצה כיתת מחוננים בחטיבה – גם מי שכבר למד בכיתת מחוננים ביסודי. ההורים נרשמים בפורטל (בתשפ"ז עד 30.11.2026, 60 ₪), והמבחן בינואר. מבחן חוזר – בכיתות ז'–ט'.</li>
-      <li>מבחן חוזר ביסודי – רק בכיתה ד'. הפרטים המעודכנים: <a href="https://meyda.education.gov.il/files/gifted/itur_instruction_general.pdf" rel="noreferrer">חוזר משרד החינוך על מבחני האיתור</a>.</li>
-    </ul>
-  </details>
 
   <section id="g2a" data-t="g2a">
     <h2><span class="h-grade">כיתה ב'</span> שלב א' – מבחן הסינון</h2>
     <p class="sec-lead">כ-30 שאלות בשני חלקים: הבנת הנקרא (2 קטעים) וחשבון. המבחן האמיתי נמשך כ-40 דקות. <a href="quiz.html#track-g2a">כל המבחנים אונליין</a></p>
+    <dl class="facts"><div><dt>מי</dt><dd>כל תלמידי כיתה ב׳</dd></div><div><dt>איפה ומתי</dt><dd>בבית הספר, בדצמבר</dd></div><div><dt>מה במבחן</dt><dd>כ-30 שאלות: הבנת הנקרא וחשבון</dd></div><div><dt>זמן</dt><dd>כ-40 דקות · טקסט מנוקד</dd></div></dl>
+    <details class="more"><summary>מה בדיוק במבחן?</summary><ul><li><strong>חלק ראשון – הבנת הנקרא:</strong> 2 קטעים (מידעי/הוראות + סיפור), 12 שאלות.</li>
+      <li><strong>חלק שני – חשבון:</strong> תרגילים (כולל חילוק), מספר חסר ואי-שוויונות, 4 בעיות מילוליות, חידות ציורים, תרגילי משולשים (∆ = ספרה חסרה).</li></ul></details>
     <ul class="tests">
     <li class="card"><span class="num">מבחן 1</span><h3>הדולפין · שאלה אחת קטנה</h3><p>כינוי גוף, כותרת, סדר אירועים · שעון, שרשרת השוואות, פי כמה</p><div class="btns"><a class="btn" href="quiz.html#test-1">פתרון אונליין</a><a class="btn ghost" href="pdf/test_1.pdf">PDF להדפסה</a></div></li>
     <li class="card"><span class="num">מבחן 2</span><h3>קורי העכביש · מה מסתתר במחסן?</h3><p>סיפור עם תפנית, השלמה פתוחה · חשבתי על מספר, מטבעות, סדרה מתחלפת</p><div class="btns"><a class="btn" href="quiz.html#test-2">פתרון אונליין</a><a class="btn ghost" href="pdf/test_2.pdf">PDF להדפסה</a></div></li>
@@ -166,6 +170,8 @@ section[data-t] .card{border-top:4px solid var(--t)}
   <section id="g2b" data-t="g2b">
     <h2><span class="h-grade">כיתה ב'</span> שלב ב' – מבחן האיתור</h2>
     <p class="sec-lead">46 שאלות ב-6 חלקים: מילים, משפטים, בעיות, מספרים בצורות, צורות, סדרות והיגיון. <a href="quiz.html#track-g2b">כל המבחנים אונליין</a></p>
+    <dl class="facts"><div><dt>מי</dt><dd>כ-15% מכיתה ב׳, לפי תוצאות שלב א׳</dd></div><div><dt>איפה ומתי</dt><dd>במרכז בחינה, מרץ–אפריל</dd></div><div><dt>מה במבחן</dt><dd>46 שאלות ב-6 חלקים: מילים, משפטים, בעיות, צורות, סדרות</dd></div><div><dt>תשובות</dt><dd>4 אפשרויות, מסמנים X · טקסט מנוקד</dd></div></dl>
+    <details class="more"><summary>מה בדיוק במבחן?</summary><ul><li><strong>6 חלקים, 46 שאלות</strong>, בכל אחת 4 תשובות ממוספרות (מסמנים X במשבצת). כל חלק נפתח בדוגמה פתורה.</li><li>1 – מה הקשר בין המילים (אנלוגיות) · 2 – המילים החסרות במשפט · 3 – בעיות מילוליות · 4 – המספר החסר בצורה · 5 – הצורה הבאה (סדרות, מטריצות, שטיחים) · 6 – סדרות מספרים, הסקה, סידור ויוצא דופן.</li></ul></details>
     <ul class="tests compact">
     <li class="card mini"><span class="num">מבחן 1</span><div class="btns"><a class="btn" href="quiz.html#test-b1">אונליין</a><a class="btn ghost" href="pdf/test_b1.pdf">PDF</a></div></li>
     <li class="card mini"><span class="num">מבחן 2</span><div class="btns"><a class="btn" href="quiz.html#test-b2">אונליין</a><a class="btn ghost" href="pdf/test_b2.pdf">PDF</a></div></li>
@@ -181,6 +187,8 @@ section[data-t] .card{border-top:4px solid var(--t)}
   <section id="g3b" data-t="g3b">
     <h2><span class="h-grade">כיתה ג'</span> שלב ב' – מבחן האיתור</h2>
     <p class="sec-lead">46 שאלות באותם 6 חלקים כמו בכיתה ב', ברמה של כיתה ג': מילים נדירות יותר, מספרים עד 1,000, שני כללים בצורות. ניקוד חלקי. <a href="quiz.html#track-g3b">כל המבחנים אונליין</a></p>
+    <dl class="facts"><div><dt>מי</dt><dd>ילדי כיתה ג׳ שההורים רשמו בפורטל ההורים (המשרד ממליץ להיבחן בכיתה ג׳)</dd></div><div><dt>איפה</dt><dd>ישר לשלב ב׳, במרכז בחינה</dd></div><div><dt>מה במבחן</dt><dd>46 שאלות ב-6 חלקים, ברמה של כיתה ג׳</dd></div><div><dt>תשובות</dt><dd>4 אפשרויות · ניקוד חלקי</dd></div></dl>
+    <details class="more"><summary>מה בדיוק במבחן?</summary><ul><li><strong>6 חלקים, 46 שאלות</strong>, בכל אחת 4 תשובות ממוספרות (מסמנים X במשבצת). כל חלק נפתח בדוגמה פתורה.</li><li>1 – מה הקשר בין המילים (אנלוגיות) · 2 – המילים החסרות במשפט · 3 – בעיות מילוליות · 4 – המספר החסר בצורה · 5 – הצורה הבאה (סדרות, מטריצות, שטיחים) · 6 – סדרות מספרים, הסקה, סידור ויוצא דופן.</li><li><strong>מה שונה בכיתה ג':</strong> אנלוגיות עם אוצר מילים נדיר וידע עולם (גורי חיות, חומר גלם ← מוצר); משפטים עם עד 3 חסרים ומילות קישור כמו "אִלּוּ", "אַמְנָם…אַךְ", "עֵקֶב"; בעיות עם 2–3 שלבים, שברים ומספרים עד 1,000; צורות עם שני כללים בבת אחת. רוב הטקסט בלי ניקוד – רק מילים נדירות מנוקדות.</li></ul></details>
     <ul class="tests compact">
     <li class="card mini"><span class="num">מבחן 1</span><div class="btns"><a class="btn" href="quiz.html#test-g3b1">אונליין</a><a class="btn ghost" href="pdf/test_g3b1.pdf">PDF</a></div></li>
     <li class="card mini"><span class="num">מבחן 2</span><div class="btns"><a class="btn" href="quiz.html#test-g3b2">אונליין</a><a class="btn ghost" href="pdf/test_g3b2.pdf">PDF</a></div></li>
@@ -196,6 +204,9 @@ section[data-t] .card{border-top:4px solid var(--t)}
   <section id="g6" data-t="g6">
     <h2><span class="h-grade">כיתה ו'</span> מבחן קבלה לתוכנית מחוננים בחטיבה</h2>
     <p class="sec-lead">60 שאלות ב-6 פרקים: הקשר מילולי, סדרות, אנלוגיות, היגיון, בעיות בחשבון וצורות. בסדרות וברוב החשבון <strong>מקלידים</strong> את התשובה, כמו במבחן הממוחשב. בלי ניקוד. <a href="quiz.html#track-g6">כל המבחנים אונליין</a></p>
+    <dl class="facts"><div><dt>מי</dt><dd>כל מי שרוצה כיתת מחוננים בחטיבה – גם מי שכבר למד בכיתת מחוננים</dd></div><div><dt>הרשמה</dt><dd>ההורים, בפורטל ההורים – בתשפ״ז עד 30.11.2026, ‏60 ₪</dd></div><div><dt>מתי</dt><dd>בינואר, על מחשב, 90 דקות</dd></div><div><dt>מה במבחן</dt><dd>60 שאלות ב-6 פרקים · בלי ניקוד</dd></div></dl>
+    <details class="more"><summary>מה בדיוק במבחן?</summary><ul><li><strong>6 פרקים, 60 שאלות, 90 דקות</strong> (כ-15 דקות לפרק). במבחן האמיתי – על מחשב.</li>
+      <li>1 – הקשר מילולי: השלמת משפטים עם צירופים שלמים, מילת תפל, המשפט הבא בסיפור · 2 – סדרות (גם עם מספרים שליליים, טבלאות וטבעות) · 3 – אנלוגיות עם קשרים מופשטים · 4 – היגיון: מה נכון בהכרח, סידור, משחק ניחושים, אמת ושקר, קרבה משפחתית · 5 – בעיות בחשבון (אחוזים, מהירות, הספק, פעולות מומצאות) · 6 – צורות עם 2–3 כללים בבת אחת.</li></ul></details>
     <p class="sec-lead">המבחנים מבוססים על ההדגמה הרשמית של משרד החינוך לכיתות ו'–ט' ועל דוגמאות החינם של אתרי ההכנה – אף שאלה לא הועתקה. <a href="https://github.com/raficohen17/shlav_aleph/blob/main/docs/stage_g6/HOW_MADE.md">איך נוצרו ונבדקו</a></p>
     <ul class="tests compact">
     <li class="card mini"><span class="num">מבחן 1</span><div class="btns"><a class="btn" href="quiz.html#test-g6t1">אונליין</a><a class="btn ghost" href="pdf/test_g6t1.pdf">PDF</a></div></li>
@@ -209,28 +220,6 @@ section[data-t] .card{border-top:4px solid var(--t)}
     </ul>
   </section>
 
-  <h2>מבנה המבחנים</h2>
-  <div class="panel">
-    <p><strong>כיתה ב' · שלב א':</strong></p>
-    <ul>
-      <li><strong>חלק ראשון – הבנת הנקרא:</strong> 2 קטעים (מידעי/הוראות + סיפור), 12 שאלות.</li>
-      <li><strong>חלק שני – חשבון:</strong> תרגילים (כולל חילוק), מספר חסר ואי-שוויונות, 4 בעיות מילוליות, חידות ציורים, תרגילי משולשים (∆ = ספרה חסרה).</li>
-    </ul>
-    <p><strong>שלב ב' (כיתה ב' וכיתה ג'):</strong></p>
-    <ul>
-      <li><strong>6 חלקים, 46 שאלות</strong>, בכל אחת 4 תשובות ממוספרות (מסמנים X במשבצת). כל חלק נפתח בדוגמה פתורה.</li>
-      <li>1 – מה הקשר בין המילים (אנלוגיות) · 2 – המילים החסרות במשפט · 3 – בעיות מילוליות · 4 – המספר החסר בצורה · 5 – הצורה הבאה (סדרות, מטריצות, שטיחים) · 6 – סדרות מספרים, הסקה, סידור ויוצא דופן.</li>
-      <li><strong>מה שונה בכיתה ג':</strong> אנלוגיות עם אוצר מילים נדיר וידע עולם (גורי חיות, חומר גלם ← מוצר); משפטים עם עד 3 חסרים ומילות קישור כמו "אִלּוּ", "אַמְנָם…אַךְ", "עֵקֶב"; בעיות עם 2–3 שלבים, שברים ומספרים עד 1,000; צורות עם שני כללים בבת אחת. רוב הטקסט בלי ניקוד – רק מילים נדירות מנוקדות.</li>
-    </ul>
-    <p><strong>כיתה ו' – מבחן הקבלה לחטיבה:</strong></p>
-    <ul>
-      <li><strong>6 פרקים, 60 שאלות, 90 דקות</strong> (כ-15 דקות לפרק). במבחן האמיתי – על מחשב.</li>
-      <li>1 – הקשר מילולי: השלמת משפטים עם צירופים שלמים, מילת תפל, המשפט הבא בסיפור · 2 – סדרות (גם עם מספרים שליליים, טבלאות וטבעות) · 3 – אנלוגיות עם קשרים מופשטים · 4 – היגיון: מה נכון בהכרח, סידור, משחק ניחושים, אמת ושקר, קרבה משפחתית · 5 – בעיות בחשבון (אחוזים, מהירות, הספק, פעולות מומצאות) · 6 – צורות עם 2–3 כללים בבת אחת.</li>
-    </ul>
-    <p><strong>איך נבדקו:</strong> כל מבחן נפתר "עיוור" (בלי מפתח) על ידי מודל נפרד, וכל ציור נבדק כדי לוודא שהוא לא מטעה. אין בהם שאלות מהמבחנים שמהם למדנו את הסוגים.</p>
-    <p><strong>אונליין:</strong> מקיפים תשובה בלחיצה או כותבים מספר, ובסוף מקבלים ציון, תשובות נכונות והסבר. אפשר להפעיל "בדיקה מיד אחרי כל תשובה" לתרגול. הכול נשאר בדפדפן – שום דבר לא נשלח.</p>
-  </div>
-
   <h2>טיפים לילד</h2>
   <div class="panel">
     <ol>
@@ -240,6 +229,13 @@ section[data-t] .card{border-top:4px solid var(--t)}
       <li>בחשבון – לבדוק בהצבה, ולוודא שעונים על מה שנשאל (לא על תוצאת ביניים).</li>
       <li>לא נתקעים: מדלגים וחוזרים. אם לא יודעים – פוסלים שתיים ומנחשים.</li>
     </ol>
+  </div>
+
+  <h2 id="about">על האתר</h2>
+  <div class="panel about">
+    <p><strong>הבהרה:</strong> זהו פרויקט תחביב, שנועד להדגים איך אפשר להשתמש במודלי שפה (LLM) כדי ליצור עזרי למידה. המבחנים נוצרו בעזרת בינה מלאכותית ונבדקו, אבל ייתכנו בהם טעויות (גם בניקוד). אין זה חומר רשמי של משרד החינוך, ואין לו קשר לגוף הבוחן. השימוש בחומרים הוא על אחריות המשתמש בלבד, ואני לא לוקח אחריות על התוכן, על נכונותו או על כל תוצאה של השימוש בו.</p>
+    <p><strong>איך נבדקו:</strong> כל מבחן נפתר "עיוור" (בלי מפתח) על ידי מודל נפרד, וכל ציור נבדק כדי לוודא שהוא לא מטעה. אין בהם שאלות מהמבחנים שמהם למדנו את הסוגים.</p>
+    <p><strong>אונליין:</strong> מקיפים תשובה בלחיצה או כותבים מספר, ובסוף מקבלים ציון, תשובות נכונות והסבר. הכול נשאר בדפדפן – שום דבר לא נשלח.</p>
   </div>
 
   <footer>
