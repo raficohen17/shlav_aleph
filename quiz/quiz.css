@@ -189,3 +189,14 @@ button.big{width:100%;min-height:60px;font-size:1.2rem;border-radius:16px}
 .only-wrong input{width:22px;height:22px}
 .res-actions{margin-top:10px}
 #paper.only-wrong .q.is-right{display:none}
+
+/* v07 */
+.topbar{position:sticky;top:0;z-index:6}
+.pick-stage h2{border:0}
+button:focus-visible,a:focus-visible,li[role="radio"]:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent-deep);outline-offset:2px}
+button.primary,button.big{background:var(--t,var(--accent));border-color:var(--t,var(--accent));box-shadow:0 3px 0 color-mix(in srgb,var(--t,var(--accent)) 70%,#000);color:#fff}
+button.small{background:var(--surface);color:var(--t,var(--accent));border-color:var(--t,var(--accent))}
+button.small.ready{color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) button.primary,:root:not([data-theme="light"]) .chip[aria-current="true"][data-t]{color:#15131A}}
+:root[data-theme="dark"] button.primary,:root[data-theme="dark"] .chip[aria-current="true"][data-t]{color:#15131A}
+@media(max-width:560px){.topbar .brand{font-size:.9rem}.chips{gap:4px}.chip{padding:0 9px;font-size:.88rem}}
