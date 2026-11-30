@@ -45,6 +45,7 @@
       if (!tests.length) return;
       const head = document.createElement('li');
       head.className = 'pick-stage';
+      head.dataset.t = tr.key;
       head.id = 'track-' + tr.key;
       head.innerHTML = '<h2>' + tr.grade + ' · ' + tr.stage + '</h2>';
       ui.list.appendChild(head);
@@ -52,6 +53,7 @@
         const saved = load(t.id);
         const li = document.createElement('li');
         li.className = 'pick';
+        li.dataset.t = tr.key;
         const status = saved ? (saved.submitted ? 'נבדק' : 'בהתקדמות') : '';
         li.innerHTML =
           '<a class="pick-btn" href="#test-' + t.id + '"><span class="pick-num">מבחן ' + G.parseTestId(t.id).num + '</span>' +
@@ -138,6 +140,7 @@
     ui.title.textContent = G.testLabel(test.id);
     ui.back.textContent = 'מבחני ' + trackOf(test).grade + ' · ' + trackOf(test).stage;
     document.body.classList.add('running');
+    document.body.dataset.t = trackOf(test).key;
     ui.pdf.href = test.pdf;
     ui.summary.hidden = true;
     ui.summary.innerHTML = '';
@@ -287,6 +290,7 @@
     ui.runner.hidden = true;
     ui.picker.hidden = false;
     document.body.classList.remove('running');
+    delete document.body.dataset.t;
     ui.submit.disabled = false;
     renderPicker(onlyTrack);
   }

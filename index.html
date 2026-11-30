@@ -12,22 +12,28 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F4FD8'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='white' font-family='Arial'%3E%D7%90%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Fredoka:wght@500;600&display=swap">
 <style>
 :root{
-  --bg:#F3F5F9; --surface:#FFFFFF; --ink:#0F1B2D; --muted:#566377; --line:#D8DEE8;
-  --accent:#1F4FD8; --accent-ink:#FFFFFF; --accent-soft:#E3EAFC; --mark:#F0A81B;
-  --f-body:Heebo,"Segoe UI",system-ui,sans-serif; --f-num:Rubik,Heebo,system-ui,sans-serif;
+  --bg:#FFF9F0; --surface:#FFFFFF; --ink:#1F2937; --muted:#5B6474; --line:#EADFCF;
+  --accent:#5B3FD9; --accent-ink:#FFFFFF; --accent-soft:#EEE9FF; --accent-deep:#3F2AA8; --mark:#FFC53D;
+  --g2a:#C2410C; --g2a-soft:#FFE6DC; --g2b:#0F766E; --g2b-soft:#D6F3EF; --g3b:#6D28D9; --g3b-soft:#EEE6FF; --g6:#1E3A8A; --g6-soft:#DFE8FB;
+  --dot:#EADFCF;
+  --f-body:Assistant,Heebo,"Segoe UI",system-ui,sans-serif; --f-num:Fredoka,Assistant,system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0B111A; --surface:#141C28; --ink:#E7ECF4; --muted:#9AA7BA; --line:#263244;
-    --accent:#7E9DFF; --accent-ink:#0B1330; --accent-soft:#1A2547; --mark:#F2B84B; color-scheme:dark;
+    --bg:#15131A; --surface:#1F1C26; --ink:#F1ECE4; --muted:#B3ABA0; --line:#36303F;
+    --accent:#A99BFF; --accent-ink:#17122E; --accent-soft:#2A2445; --accent-deep:#7D6BE8; --mark:#FFC53D;
+    --g2a:#FF9C7A; --g2a-soft:#3A2119; --g2b:#5ED3C4; --g2b-soft:#14302D; --g3b:#C4A8FF; --g3b-soft:#2B2245; --g6:#9DB8FF; --g6-soft:#1C2540;
+    --dot:#2A2530; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0B111A; --surface:#141C28; --ink:#E7ECF4; --muted:#9AA7BA; --line:#263244;
-  --accent:#7E9DFF; --accent-ink:#0B1330; --accent-soft:#1A2547; --mark:#F2B84B; color-scheme:dark;
+  --bg:#15131A; --surface:#1F1C26; --ink:#F1ECE4; --muted:#B3ABA0; --line:#36303F;
+  --accent:#A99BFF; --accent-ink:#17122E; --accent-soft:#2A2445; --accent-deep:#7D6BE8; --mark:#FFC53D;
+  --g2a:#FF9C7A; --g2a-soft:#3A2119; --g2b:#5ED3C4; --g2b-soft:#14302D; --g3b:#C4A8FF; --g3b-soft:#2B2245; --g6:#9DB8FF; --g6-soft:#1C2540;
+  --dot:#2A2530; color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -79,6 +85,30 @@ details.who ul{margin-top:8px}
   color:var(--ink);text-decoration:none;font-weight:500;font-size:.92rem;white-space:nowrap}
 .chip[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 section{scroll-margin-top:64px}
+
+/* v03 identity: warm paper, a colour per track, rounded display type, pressable buttons */
+body{background-color:var(--bg);background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:22px 22px;font-size:17px}
+h1{font-weight:600;letter-spacing:-.01em}
+.card,.panel,.track{border-radius:20px;box-shadow:0 1px 0 var(--line),0 6px 18px -12px rgba(60,40,20,.25)}
+.btn{border-radius:14px;box-shadow:0 3px 0 var(--accent-deep);transition:transform .06s,box-shadow .06s}
+.btn:active{transform:translateY(3px);box-shadow:0 0 0 var(--accent-deep)}
+.btn.ghost{box-shadow:none;background:var(--surface)}
+.btn.ghost:active{transform:none}
+[data-t="g2a"]{--t:var(--g2a);--t-soft:var(--g2a-soft)} [data-t="g2b"]{--t:var(--g2b);--t-soft:var(--g2b-soft)}
+[data-t="g3b"]{--t:var(--g3b);--t-soft:var(--g3b-soft)} [data-t="g6"]{--t:var(--g6);--t-soft:var(--g6-soft)}
+.track{border:2px solid transparent;background:var(--surface);position:relative;padding:16px 16px 14px;padding-inline-start:74px;min-height:96px;justify-content:center}
+.track::before{content:attr(data-letter);position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:14px;
+  display:grid;place-items:center;background:var(--t-soft);color:var(--t);font:600 1.6rem/1 var(--f-num)}
+.track:hover{border-color:var(--t)}
+.t-grade{color:var(--t)}
+section[data-t] h2 .h-grade{background:var(--t);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) section[data-t] h2 .h-grade{color:#15131A}}
+section[data-t] .num{background:var(--t-soft);color:var(--t)}
+section[data-t] .card{border-top:4px solid var(--t)}
+.chip[data-t]::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--t);margin-inline-end:7px}
+.chip[aria-current="true"][data-t]{background:var(--t);border-color:var(--t);color:#fff}
+.chip[aria-current="true"][data-t]::before{background:#fff}
+.disclaimer{background:var(--surface);border:1px dashed var(--line);border-inline-start:4px solid var(--mark)}
 </style>
 </head>
 <body>
@@ -86,7 +116,7 @@ section{scroll-margin-top:64px}
   <div class="topbar-in">
     <a class="brand" href="#top">מבחני תרגול למחוננים</a>
     <nav class="chips" aria-label="מעבר לפי מבחן">
-      <a class="chip" href="#g2a">ב' · שלב א'</a><a class="chip" href="#g2b">ב' · שלב ב'</a><a class="chip" href="#g3b">ג' · שלב ב'</a><a class="chip" href="#g6">ו' · חטיבה</a><a class="chip" href="quiz.html">אונליין</a>
+      <a class="chip" href="#g2a" data-t="g2a">ב' · שלב א'</a><a class="chip" href="#g2b" data-t="g2b">ב' · שלב ב'</a><a class="chip" href="#g3b" data-t="g3b">ג' · שלב ב'</a><a class="chip" href="#g6" data-t="g6">ו' · חטיבה</a><a class="chip" href="quiz.html">אונליין</a>
     </nav>
   </div>
 </header>
@@ -96,10 +126,10 @@ section{scroll-margin-top:64px}
 
   <nav class="tracks" aria-label="בחירת מבחן">
     <p class="tracks-q">לאיזה מבחן מתכוננים?</p>
-    <a class="track" href="#g2a"><span class="t-grade">כיתה ב'</span><span class="t-stage">שלב א' – מבחן הסינון</span><span class="t-meta">בבית הספר, בדצמבר · 8 מבחנים</span></a>
-    <a class="track" href="#g2b"><span class="t-grade">כיתה ב'</span><span class="t-stage">שלב ב' – מבחן האיתור</span><span class="t-meta">במרכז בחינה, במרץ–אפריל · 8 מבחנים</span></a>
-    <a class="track" href="#g3b"><span class="t-grade">כיתה ג'</span><span class="t-stage">שלב ב' – מבחן האיתור</span><span class="t-meta">ישר לשלב ב', בהרשמה של ההורים · 8 מבחנים</span></a>
-    <a class="track" href="#g6"><span class="t-grade">כיתה ו'</span><span class="t-stage">מבחן קבלה לתוכנית מחוננים בחטיבה</span><span class="t-meta">ממוחשב, 6 פרקים, 90 דקות · 8 מבחנים</span></a>
+    <a class="track" href="#g2a" data-t="g2a" data-letter="ב"><span class="t-grade">כיתה ב'</span><span class="t-stage">שלב א' – מבחן הסינון</span><span class="t-meta">בבית הספר, בדצמבר · 8 מבחנים</span></a>
+    <a class="track" href="#g2b" data-t="g2b" data-letter="ב"><span class="t-grade">כיתה ב'</span><span class="t-stage">שלב ב' – מבחן האיתור</span><span class="t-meta">במרכז בחינה, במרץ–אפריל · 8 מבחנים</span></a>
+    <a class="track" href="#g3b" data-t="g3b" data-letter="ג"><span class="t-grade">כיתה ג'</span><span class="t-stage">שלב ב' – מבחן האיתור</span><span class="t-meta">ישר לשלב ב', בהרשמה של ההורים · 8 מבחנים</span></a>
+    <a class="track" href="#g6" data-t="g6" data-letter="ו"><span class="t-grade">כיתה ו'</span><span class="t-stage">מבחן קבלה לתוכנית מחוננים בחטיבה</span><span class="t-meta">ממוחשב, 6 פרקים, 90 דקות · 8 מבחנים</span></a>
   </nav>
 
   <aside class="disclaimer" role="note" aria-label="הבהרה">
@@ -118,7 +148,7 @@ section{scroll-margin-top:64px}
     </ul>
   </details>
 
-  <section id="g2a">
+  <section id="g2a" data-t="g2a">
     <h2><span class="h-grade">כיתה ב'</span> שלב א' – מבחן הסינון</h2>
     <p class="sec-lead">כ-30 שאלות בשני חלקים: הבנת הנקרא (2 קטעים) וחשבון. המבחן האמיתי נמשך כ-40 דקות. <a href="quiz.html#track-g2a">כל המבחנים אונליין</a></p>
     <ul class="tests">
@@ -133,7 +163,7 @@ section{scroll-margin-top:64px}
     </ul>
   </section>
 
-  <section id="g2b">
+  <section id="g2b" data-t="g2b">
     <h2><span class="h-grade">כיתה ב'</span> שלב ב' – מבחן האיתור</h2>
     <p class="sec-lead">46 שאלות ב-6 חלקים: מילים, משפטים, בעיות, מספרים בצורות, צורות, סדרות והיגיון. <a href="quiz.html#track-g2b">כל המבחנים אונליין</a></p>
     <ul class="tests compact">
@@ -148,7 +178,7 @@ section{scroll-margin-top:64px}
     </ul>
   </section>
 
-  <section id="g3b">
+  <section id="g3b" data-t="g3b">
     <h2><span class="h-grade">כיתה ג'</span> שלב ב' – מבחן האיתור</h2>
     <p class="sec-lead">46 שאלות באותם 6 חלקים כמו בכיתה ב', ברמה של כיתה ג': מילים נדירות יותר, מספרים עד 1,000, שני כללים בצורות. ניקוד חלקי. <a href="quiz.html#track-g3b">כל המבחנים אונליין</a></p>
     <ul class="tests compact">
@@ -163,7 +193,7 @@ section{scroll-margin-top:64px}
     </ul>
   </section>
 
-  <section id="g6">
+  <section id="g6" data-t="g6">
     <h2><span class="h-grade">כיתה ו'</span> מבחן קבלה לתוכנית מחוננים בחטיבה</h2>
     <p class="sec-lead">60 שאלות ב-6 פרקים: הקשר מילולי, סדרות, אנלוגיות, היגיון, בעיות בחשבון וצורות. בסדרות וברוב החשבון <strong>מקלידים</strong> את התשובה, כמו במבחן הממוחשב. בלי ניקוד. <a href="quiz.html#track-g6">כל המבחנים אונליין</a></p>
     <p class="sec-lead">המבחנים מבוססים על ההדגמה הרשמית של משרד החינוך לכיתות ו'–ט' ועל דוגמאות החינם של אתרי ההכנה – אף שאלה לא הועתקה. <a href="https://github.com/raficohen17/shlav_aleph/blob/main/docs/stage_g6/HOW_MADE.md">איך נוצרו ונבדקו</a></p>
