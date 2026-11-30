@@ -8,6 +8,7 @@
   // a track with minutes > 0 shows the real test's length as a limit; the others show elapsed time only
   const OPTION = 'ol.opts li, .fig-opts .fo';
   const QUESTION = '.q:not(.cell)'; // stage B marks the "?" figure cell with class q too
+  const SHORT = { g2a: "ב' שלב א'", g2b: "ב' שלב ב'", g3b: "כיתה ג'", g6: "כיתה ו'" };
   const $ = (sel, el = document) => el.querySelector(sel);
   const trackOf = (test) => (G.parseTestId(test.id) || { track: G.TRACKS[0] }).track;
   const limitOf = (test) => (trackOf(test).minutes ? trackOf(test).minutes * 60 : Infinity);
@@ -77,6 +78,13 @@
     return part;
   }
 
+  // the heading's own subject, e.g. "סדרות" for "פרק 2: סדרות"
+  function partTitleOf(el, headings) {
+    let t = '';
+    headings.forEach((h) => { if (h.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) t = h.textContent; });
+    return (t.split(':')[1] || '').trim();
+  }
+
   function buildTest(test) {
     const doc = new DOMParser().parseFromString('<div id="root">' + test.html + '</div>', 'text/html');
     const root = doc.getElementById('root');
@@ -92,7 +100,8 @@
       const cells = rows[i].querySelectorAll('td');
       const opts = q.querySelector('ol.opts, .fig-opts');
       const expected = G.expectedAnswer(cells[1].textContent, q.getAttribute('data-accept') || '', !!opts);
-      const item = { el: q, expected, explain: cells[2] ? cells[2].innerHTML : '', part: partOf(q, headings), response: null, input: null };
+      const item = { el: q, expected, explain: cells[2] ? cells[2].innerHTML : '', part: partOf(q, headings), partTitle: partTitleOf(q, headings),
+        num: (/^\s*(\d+)/.exec(q.textContent) || [0, i + 1])[1], response: null, input: null };
       q.dataset.idx = String(i);
       if (opts) {
         opts.setAttribute('role', 'radiogroup');
@@ -139,7 +148,7 @@
     };
     ui.paper.innerHTML = '';
     ui.paper.appendChild(built.root);
-    ui.title.textContent = G.testLabel(test.id);
+    ui.title.textContent = 'מבחן ' + G.parseTestId(test.id).num + ' · ' + SHORT[trackOf(test).key];
     ui.back.title = 'מבחני ' + trackOf(test).grade + ' · ' + trackOf(test).stage;
     ui.submit2.hidden = false;
     document.body.classList.add('running');
@@ -222,7 +231,7 @@
 
   function grade(persist = true) {
     if (!current) return;
-    if (!current.submitted) current.elapsed = (Date.now() - current.startedAt) / 1000;
+    if (persist || current.elapsed == null) current.elapsed = (Date.now() - current.startedAt) / 1000; // reopening a checked test keeps its time
     current.submitted = true;
     stopTimer();
     tick();
@@ -238,6 +247,10 @@
     const parts = [...score.entries()];
     const total = parts.reduce((s, [, v]) => s + v[0], 0);
     const over = current.elapsed > limitOf(current.test);
+    const fullPart = (name) => {
+      const it = current.items.find((x) => x.part === name);
+      return it && it.partTitle && /\d/.test(name) ? name + ': ' + it.partTitle : name;
+    };
     const pct = Math.round((100 * total) / current.items.length);
     const cheer = pct >= 85 ? 'כל הכבוד!' : pct >= 60 ? 'יופי של עבודה!' : 'כל תרגול מקדם!';
     const wrong = current.items.map((it, i) => ({ it, i })).filter(({ it }) => !it.el.classList.contains('is-right'));
@@ -247,11 +260,15 @@
       '<p class="res-time">זמן: ' + G.formatTime(current.elapsed) + (over ? ' (יותר מ-' + trackOf(current.test).minutes + ' דקות)' : '') + '</p></div></div>' +
       '<ul class="res-parts">' + parts.map(([name, v]) => {
         const q = Math.round((100 * v[0]) / v[1]);
-        return '<li><span class="rp-name">' + escapeHtml(name) + '</span><span class="rp-bar"><span style="width:' + q + '%"></span></span><span class="rp-num">' + v[0] + '/' + v[1] + '</span></li>';
+        return '<li><span class="rp-name">' + escapeHtml(fullPart(name)) + '</span><span class="rp-bar"><span style="width:' + q + '%"></span></span><span class="rp-num">' + v[0] + '/' + v[1] + '</span></li>';
       }).join('') + '</ul>' +
-      (wrong.length ? '<div class="res-wrong"><p><strong>לחזור על ' + wrong.length + ' שאלות:</strong></p><div class="wrong-links">' +
-        wrong.map(({ i }) => '<button type="button" data-goto="' + i + '">' + (i + 1) + '</button>').join('') + '</div>' +
-        '<label class="only-wrong"><input type="checkbox" id="only-wrong"> להציג רק את הטעויות</label></div>' : '') +
+      (wrong.length ? '<div class="res-wrong"><p><strong>לחזור על ' + wrong.length + ' שאלות</strong> (מקווקו = לא נענתה)</p>' +
+        parts.filter(([name]) => wrong.some(({ it }) => it.part === name)).map(([name]) => '<div class="wrong-part"><span>' + escapeHtml(fullPart(name)) + '</span><div class="wrong-links">' +
+          wrong.filter(({ it }) => it.part === name).map(({ it, i }) => {
+            const empty = it.response == null || String(it.response).trim() === '';
+            return '<button type="button" data-goto="' + i + '"' + (empty ? ' class="empty"' : '') + ' aria-label="' + escapeHtml(fullPart(name)) + ', שאלה ' + it.num + (empty ? ', לא נענתה' : '') + '">' + it.num + '</button>';
+          }).join('') + '</div></div>').join('') +
+        '<label class="ow-toggle"><input type="checkbox" id="only-wrong"> להציג רק את הטעויות</label></div>' : '') +
       '<p class="hint">ליד כל שאלה מופיעים התשובה הנכונה, הסבר וטריק.</p>' +
       '<div class="res-actions"><button type="button" id="again">להתחיל שוב</button></div>';
     ui.summary.hidden = false;
@@ -300,7 +317,12 @@
 
   ui.submit2.addEventListener('click', () => ui.submit.click());
   window.addEventListener('pagehide', save);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+  let hiddenAt = null; // the clock stops while the tab is hidden
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { save(); hiddenAt = Date.now(); return; }
+    if (current && !current.submitted && hiddenAt && hiddenAt >= current.startedAt) { current.startedAt += Date.now() - hiddenAt; tick(); }
+    hiddenAt = null;
+  });
   ui.submit.addEventListener('click', () => {
     if (!current || current.submitted) return;
     const left = current.items.filter((it) => it.response == null || String(it.response).trim() === '').length;

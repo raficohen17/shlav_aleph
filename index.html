@@ -17,7 +17,7 @@
 :root{
   --bg:#FFF9F0; --surface:#FFFFFF; --ink:#1F2937; --muted:#5B6474; --line:#EADFCF;
   --accent:#5B3FD9; --accent-ink:#FFFFFF; --accent-soft:#EEE9FF; --accent-deep:#3F2AA8; --mark:#FFC53D;
-  --g2a:#C2410C; --g2a-soft:#FFE6DC; --g2b:#0F766E; --g2b-soft:#D6F3EF; --g3b:#6D28D9; --g3b-soft:#EEE6FF; --g6:#1E3A8A; --g6-soft:#DFE8FB;
+  --g2a:#B23A0A; --g2a-soft:#FFE6DC; --g2b:#0F766E; --g2b-soft:#D6F3EF; --g3b:#6D28D9; --g3b-soft:#EEE6FF; --g6:#1E3A8A; --g6-soft:#DFE8FB;
   --dot:#EADFCF;
   --f-body:Assistant,Heebo,"Segoe UI",system-ui,sans-serif; --f-num:Fredoka,Assistant,system-ui,sans-serif;
 }
@@ -137,6 +137,10 @@ section[data-t] .btn.ghost{background:transparent;color:var(--t);border-color:co
 .resume-link{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none;padding:0 18px;margin-bottom:16px}
 .status{font:600 .8rem var(--f-num);border-radius:999px;padding:2px 10px;background:var(--accent-soft);color:var(--accent);align-self:flex-start}
 .status.done{background:var(--ok-soft,#E3F4E8);color:var(--ok,#157A3C)}
+.chip,.card.mini .btn,.more summary{min-height:44px}
+.more summary{padding-block:8px}
+@media(max-width:560px){.card.mini .btns{gap:6px}}
+@media(max-width:560px){h2{margin-top:24px}.sec-lead{margin-bottom:10px}.card{padding:12px 16px;gap:6px}.trust{margin-bottom:14px}}
 </style>
 </head>
 <body>
