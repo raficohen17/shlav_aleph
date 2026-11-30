@@ -147,6 +147,7 @@
     ui.pdf.href = test.pdf;
     ui.summary.hidden = true;
     ui.summary.innerHTML = '';
+    ui.paper.classList.remove('only-wrong');
 
     if (saved && Array.isArray(saved.answers)) {
       saved.answers.forEach((r, i) => { if (r != null && current.items[i]) setResponse(current.items[i], r, false); });
@@ -237,11 +238,22 @@
     const parts = [...score.entries()];
     const total = parts.reduce((s, [, v]) => s + v[0], 0);
     const over = current.elapsed > limitOf(current.test);
+    const pct = Math.round((100 * total) / current.items.length);
+    const cheer = pct >= 85 ? 'כל הכבוד!' : pct >= 60 ? 'יופי של עבודה!' : 'כל תרגול מקדם!';
+    const wrong = current.items.map((it, i) => ({ it, i })).filter(({ it }) => !it.el.classList.contains('is-right'));
     ui.summary.innerHTML =
-      '<h2>תוצאה: ' + total + ' מתוך ' + current.items.length + '</h2>' +
-      '<p>' + parts.map(([name, v]) => escapeHtml(name) + ': ' + v[0] + '/' + v[1]).join(' · ') +
-      ' · זמן: ' + G.formatTime(current.elapsed) + (over ? ' (יותר מ-' + trackOf(current.test).minutes + ' דקות)' : '') + '</p>' +
-      '<p class="hint">ליד כל שאלה מופיעים התשובה הנכונה, הסבר וטריק. כדאי לעבור דווקא על השאלות שסומנו ✗.</p>';
+      '<div class="res-top"><div class="ring" style="--p:' + pct + '"><b>' + pct + '<small>%</small></b></div>' +
+      '<div><h2>' + cheer + '</h2><p class="res-score">' + total + ' מתוך ' + current.items.length + ' תשובות נכונות</p>' +
+      '<p class="res-time">זמן: ' + G.formatTime(current.elapsed) + (over ? ' (יותר מ-' + trackOf(current.test).minutes + ' דקות)' : '') + '</p></div></div>' +
+      '<ul class="res-parts">' + parts.map(([name, v]) => {
+        const q = Math.round((100 * v[0]) / v[1]);
+        return '<li><span class="rp-name">' + escapeHtml(name) + '</span><span class="rp-bar"><span style="width:' + q + '%"></span></span><span class="rp-num">' + v[0] + '/' + v[1] + '</span></li>';
+      }).join('') + '</ul>' +
+      (wrong.length ? '<div class="res-wrong"><p><strong>לחזור על ' + wrong.length + ' שאלות:</strong></p><div class="wrong-links">' +
+        wrong.map(({ i }) => '<button type="button" data-goto="' + i + '">' + (i + 1) + '</button>').join('') + '</div>' +
+        '<label class="only-wrong"><input type="checkbox" id="only-wrong"> להציג רק את הטעויות</label></div>' : '') +
+      '<p class="hint">ליד כל שאלה מופיעים התשובה הנכונה, הסבר וטריק.</p>' +
+      '<div class="res-actions"><button type="button" id="again">להתחיל שוב</button></div>';
     ui.summary.hidden = false;
     ui.submit.disabled = true;
     ui.submit2.hidden = true;
@@ -251,6 +263,16 @@
   function escapeHtml(s) {
     return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   }
+
+  // results screen: jump to a wrong question, show only wrong, restart
+  ui.summary.addEventListener('click', (e) => {
+    const go = e.target.closest('[data-goto]');
+    if (go) { const it = current && current.items[Number(go.dataset.goto)]; if (it) it.el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    if (e.target.id === 'again') ui.restart.click();
+  });
+  ui.summary.addEventListener('change', (e) => {
+    if (e.target.id === 'only-wrong') ui.paper.classList.toggle('only-wrong', e.target.checked);
+  });
 
   // ---------- events ----------
   ui.paper.addEventListener('click', (e) => {
