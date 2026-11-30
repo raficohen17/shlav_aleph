@@ -214,3 +214,15 @@ button.small.ready{background:var(--t,var(--accent))}
 
 .bar{padding:2px 0 4px}.prog{margin-top:2px}.bar-row{gap:6px}
 @media(max-width:380px){.bar h1{font-size:.85rem}#timer{font-size:.76rem;padding:2px 5px}}
+
+/* answer cards */
+#paper ol.opts li{border:1.5px solid var(--line);border-radius:14px;background:var(--surface);padding:8px 12px;margin:8px 0;min-height:56px}
+#paper ol.opts li:hover{border-color:var(--t,var(--accent));background:var(--surface)}
+#paper ol.opts li.chosen{border-color:var(--t,var(--accent));background:var(--t-soft,var(--accent-soft));box-shadow:inset 0 0 0 1px var(--t,var(--accent))}
+#paper ol.opts.row li{margin-inline-end:10px;min-width:64px;justify-content:center}
+#paper ol.opts.num li{align-items:center}
+#paper .fo{border:1.5px solid var(--line);border-radius:14px}
+#paper .fo.chosen{border-color:var(--t,var(--accent));background:var(--t-soft,var(--accent-soft))}
+#paper ol.opts li.correct{border-color:var(--ok);background:var(--ok-soft)}
+.q.is-wrong ol.opts li.chosen:not(.correct){border-color:var(--bad);background:var(--bad-soft)}
+#paper .example ol.opts li{min-height:0;border:0;background:none;padding:2px 8px;margin:2px 0}
