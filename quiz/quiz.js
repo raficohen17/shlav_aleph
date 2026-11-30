@@ -16,7 +16,7 @@
     picker: $('#picker'), list: $('#test-list'), runner: $('#runner'), paper: $('#paper'),
     title: $('#run-title'), timer: $('#timer'), progress: $('#progress'), instant: $('#instant'),
     submit: $('#submit'), restart: $('#restart'), back: $('#back'), pdf: $('#pdf-link'),
-    summary: $('#summary'), all: $('#all-tests'),
+    summary: $('#summary'), all: $('#all-tests'), fill: $('#progress-fill'), submit2: $('#submit-bottom'), menu: $('.menu'),
   };
 
   let current = null; // { test, items, startedAt, submitted, timerId }
@@ -30,7 +30,8 @@
     if (!current) return;
     const data = {
       answers: current.items.map((it) => it.response),
-      startedAt: current.startedAt, submitted: current.submitted, elapsed: current.elapsed,
+      startedAt: current.startedAt, submitted: current.submitted,
+      elapsed: current.submitted ? current.elapsed : (Date.now() - current.startedAt) / 1000,
     };
     try { localStorage.setItem(storeKey(current.test.id), JSON.stringify(data)); } catch (e) { /* private mode */ }
   }
@@ -132,13 +133,15 @@
     const saved = load(id);
     current = {
       test, items: built.items, submitted: false,
-      startedAt: saved && saved.startedAt ? saved.startedAt : Date.now(),
+      // resume: count only the time spent in the test, not the time away from it
+      startedAt: saved && !saved.submitted && saved.elapsed != null ? Date.now() - saved.elapsed * 1000 : saved && saved.startedAt ? saved.startedAt : Date.now(),
       elapsed: saved && saved.elapsed ? saved.elapsed : null,
     };
     ui.paper.innerHTML = '';
     ui.paper.appendChild(built.root);
     ui.title.textContent = G.testLabel(test.id);
-    ui.back.textContent = 'מבחני ' + trackOf(test).grade + ' · ' + trackOf(test).stage;
+    ui.back.title = 'מבחני ' + trackOf(test).grade + ' · ' + trackOf(test).stage;
+    ui.submit2.hidden = false;
     document.body.classList.add('running');
     document.body.dataset.t = trackOf(test).key;
     ui.pdf.href = test.pdf;
@@ -178,7 +181,9 @@
   function updateProgress() {
     if (!current) return;
     const answered = current.items.filter((it) => it.response != null && String(it.response).trim() !== '').length;
-    ui.progress.textContent = 'נענו ' + answered + ' מתוך ' + current.items.length;
+    ui.progress.textContent = answered + '/' + current.items.length;
+    ui.fill.style.width = (100 * answered / current.items.length) + '%';
+    ui.submit.classList.toggle('ready', answered === current.items.length);
   }
 
   // ---------- timer ----------
@@ -191,7 +196,8 @@
   function tick() {
     if (!current) return;
     const secs = current.elapsed != null && current.submitted ? current.elapsed : (Date.now() - current.startedAt) / 1000;
-    ui.timer.textContent = G.formatTime(secs);
+    const lim = limitOf(current.test);
+    ui.timer.textContent = G.formatTime(secs) + (lim < Infinity ? ' / ' + G.formatTime(lim) : '');
     ui.timer.classList.toggle('over', secs > limitOf(current.test));
   }
 
@@ -238,6 +244,7 @@
       '<p class="hint">ליד כל שאלה מופיעים התשובה הנכונה, הסבר וטריק. כדאי לעבור דווקא על השאלות שסומנו ✗.</p>';
     ui.summary.hidden = false;
     ui.submit.disabled = true;
+    ui.submit2.hidden = true;
     if (persist) { save(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   }
 
@@ -269,6 +276,9 @@
     showFeedback(current.items[Number(e.target.closest('.q').dataset.idx)]);
   });
 
+  ui.submit2.addEventListener('click', () => ui.submit.click());
+  window.addEventListener('pagehide', save);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
   ui.submit.addEventListener('click', () => {
     if (!current || current.submitted) return;
     const left = current.items.filter((it) => it.response == null || String(it.response).trim() === '').length;
@@ -276,6 +286,7 @@
     grade();
   });
   ui.restart.addEventListener('click', () => {
+    ui.menu.open = false;
     if (!current || !confirm('להתחיל את המבחן מההתחלה? התשובות יימחקו.')) return;
     const id = current.test.id;
     clear(id);
