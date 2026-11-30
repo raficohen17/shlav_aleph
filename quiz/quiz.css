@@ -226,3 +226,8 @@ button.small.ready{background:var(--t,var(--accent))}
 #paper ol.opts li.correct{border-color:var(--ok);background:var(--ok-soft)}
 .q.is-wrong ol.opts li.chosen:not(.correct){border-color:var(--bad);background:var(--bad-soft)}
 #paper .example ol.opts li{min-height:0;border:0;background:none;padding:2px 8px;margin:2px 0}
+
+/* r12: options aligned with the question, wrapped lines hang under the text */
+#paper .q ol.opts,#paper ol.opts.num{padding-right:0}
+#paper ol.opts:not(.num):not(.row) li{position:relative;padding-inline-start:54px}
+#paper ol.opts:not(.num):not(.row) li span.l{position:absolute;inset-inline-start:10px;top:50%;transform:translateY(-50%);margin:0}
