@@ -133,6 +133,24 @@
       }
       return item;
     });
+    // printed numbers restart inside a part (per passage or task): every restart opens a new group
+    const subs = [...root.querySelectorAll('h3')];
+    let g = -1;
+    items.forEach((it, i) => {
+      const prev = items[i - 1];
+      if (!prev || prev.part !== it.part || Number(it.num) <= Number(prev.num)) g += 1;
+      it.group = g;
+    });
+    items.forEach((it) => {
+      const groups = [...new Set(items.filter((x) => x.part === it.part).map((x) => x.group))];
+      let h = '';
+      subs.forEach((el) => {
+        const after = el.compareDocumentPosition(it.el) & Node.DOCUMENT_POSITION_FOLLOWING;
+        if (after) h = el.textContent;
+      });
+      const task = /משימה|מְשִׂימָה/.test(h) ? G.normalizeText(h.split(':')[0]) : '';
+      it.sub = groups.length < 2 ? '' : task || 'קטע ' + (groups.indexOf(it.group) + 1);
+    });
     return { root, items };
   }
 
@@ -156,6 +174,7 @@
     ui.title.textContent = 'מבחן ' + G.parseTestId(test.id).num + ' · ' + SHORT[trackOf(test).key];
     ui.back.title = 'מבחני ' + trackOf(test).grade + ' · ' + trackOf(test).stage;
     ui.submit2.hidden = false;
+    ui.submit.textContent = 'סיום ובדיקה';
     document.body.classList.add('running');
     document.body.dataset.t = trackOf(test).key;
     ui.pdf.href = test.pdf;
@@ -268,16 +287,20 @@
         return '<li><span class="rp-name">' + escapeHtml(fullPart(name)) + '</span><span class="rp-bar"><span style="width:' + q + '%"></span></span><span class="rp-num">' + v[0] + '/' + v[1] + '</span></li>';
       }).join('') + '</ul>' +
       (wrong.length ? '<div class="res-wrong"><p><strong>לחזור על ' + wrong.length + ' שאלות</strong> (מקווקו = לא נענתה)</p>' +
-        parts.filter(([name]) => wrong.some(({ it }) => it.part === name)).map(([name]) => '<div class="wrong-part"><span>' + escapeHtml(fullPart(name)) + '</span><div class="wrong-links">' +
-          wrong.filter(({ it }) => it.part === name).map(({ it, i }) => {
+        [...new Set(wrong.map(({ it }) => it.group))].map((grp) => {
+          const list = wrong.filter(({ it }) => it.group === grp);
+          const first = list[0].it;
+          const label = fullPart(first.part) + (first.sub ? ' – ' + first.sub : '');
+          return '<div class="wrong-part"><span>' + escapeHtml(label) + '</span><div class="wrong-links">' + list.map(({ it, i }) => {
             const empty = it.response == null || String(it.response).trim() === '';
-            return '<button type="button" data-goto="' + i + '"' + (empty ? ' class="empty"' : '') + ' aria-label="' + escapeHtml(fullPart(name)) + ', שאלה ' + it.num + (empty ? ', לא נענתה' : '') + '">' + it.num + '</button>';
-          }).join('') + '</div></div>').join('') +
+            return '<button type="button" data-goto="' + i + '"' + (empty ? ' class="empty"' : '') + ' aria-label="' + escapeHtml(label) + ', שאלה ' + it.num + (empty ? ', לא נענתה' : '') + '">' + it.num + '</button>';
+          }).join('') + '</div></div>';
+        }).join('') +
         '<label class="ow-toggle"><input type="checkbox" id="only-wrong"> להציג רק את הטעויות</label></div>' : '') +
       '<p class="hint">ליד כל שאלה מופיעים התשובה הנכונה, הסבר וטריק.</p>' +
       '<div class="res-actions"><button type="button" id="again">להתחיל שוב</button></div>';
     ui.summary.hidden = false;
-    ui.submit.disabled = true;
+    ui.submit.textContent = 'לתוצאה ↑';
     ui.submit2.hidden = true;
     if (persist) { save(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   }
@@ -329,7 +352,8 @@
     hiddenAt = null;
   });
   ui.submit.addEventListener('click', () => {
-    if (!current || current.submitted) return;
+    if (!current) return;
+    if (current.submitted) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
     const left = current.items.filter((it) => it.response == null || String(it.response).trim() === '').length;
     if (left && !confirm('נשארו ' + left + ' שאלות בלי תשובה. לסיים ולבדוק בכל זאת?')) return;
     grade();
