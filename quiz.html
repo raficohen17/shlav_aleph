@@ -5,14 +5,25 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="פתרון מבחני התרגול למחוננים (כיתה ב' שלב א' ושלב ב', כיתה ג' שלב ב', כיתה ו' – מבחן הקבלה לחטיבה) ישירות בדפדפן, עם בדיקה אוטומטית, הסברים וטריקים. בלי שרת – הכול נשאר במכשיר.">
-<meta name="theme-color" content="#F3F5F9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0B111A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFF9F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15131A" media="(prefers-color-scheme: dark)">
 <title>מבחן אונליין – מחוננים</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F4FD8'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='white' font-family='Arial'%3E%D7%90%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235B3FD9'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='white' font-family='Arial'%3E%D7%90%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Fredoka:wght@500;600&display=swap">
 <link rel="stylesheet" href="template/style.css">
 <link rel="stylesheet" href="quiz/quiz.css">
 </head>
 <body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="./">→ מבחני תרגול למחוננים</a>
+    <nav class="chips" aria-label="מבחנים לפי כיתה">
+      <a class="chip" href="#track-g2a" data-track="g2a" data-t="g2a">ב' · א'</a><a class="chip" href="#track-g2b" data-track="g2b" data-t="g2b">ב' · ב'</a><a class="chip" href="#track-g3b" data-track="g3b" data-t="g3b">כיתה ג'</a><a class="chip" href="#track-g6" data-track="g6" data-t="g6">כיתה ו'</a>
+    </nav>
+  </div>
+</header>
 <div class="wrap">
 
   <section id="picker">
@@ -20,6 +31,7 @@
       <h1>מבחן אונליין – מחוננים</h1>
       <p class="lead">בוחרים מבחן, עונים על המסך (מקיפים תשובה או כותבים מספר), ובסוף לוחצים "סיום ובדיקה" – מקבלים ציון, את התשובות הנכונות והסבר לכל שאלה.</p>
     </div>
+    <a class="resume-link" href="#" hidden></a>
     <p id="all-tests" hidden><a href="#">כל המבחנים (כל הכיתות והשלבים)</a></p>
     <ul id="test-list"></ul>
     <p class="note">הכול קורה בדפדפן: התשובות לא נשלחות לשום מקום, ונשמרות רק במכשיר הזה כדי שאפשר יהיה להמשיך אחר כך.
@@ -29,23 +41,28 @@
   <section id="runner" hidden>
     <div class="bar">
       <div class="bar-row">
+        <button id="back" type="button" class="icon-btn" aria-label="חזרה לרשימת המבחנים">→</button>
         <h1 id="run-title"></h1>
-        <span id="timer" aria-label="זמן שעבר">00:00</span>
-        <span id="progress"></span>
+        <span id="timer" aria-label="זמן">00:00</span>
+        <details class="menu">
+          <summary aria-label="עוד פעולות">⋯</summary>
+          <div class="menu-pop">
+            <label class="instant"><input type="checkbox" id="instant"> בדיקה מיד אחרי כל תשובה</label>
+            <a id="pdf-link" href="#">PDF להדפסה</a>
+            <button id="restart" type="button">התחלה מחדש</button>
+          </div>
+        </details>
       </div>
-      <div class="bar-row">
-        <label class="instant"><input type="checkbox" id="instant"> בדיקה מיד אחרי כל תשובה (מצב תרגול)</label>
-        <div class="actions">
-          <button id="submit" class="primary" type="button">סיום ובדיקה</button>
-          <button id="restart" type="button">התחלה מחדש</button>
-          <button id="back" type="button">כל המבחנים</button>
-        </div>
+      <div class="bar-row prog">
+        <div class="progress-track" aria-hidden="true"><div id="progress-fill"></div></div>
+        <span id="progress"></span>
+        <button id="submit" class="primary small" type="button">סיום ובדיקה</button>
       </div>
     </div>
     <div id="summary" role="status" hidden></div>
     <div id="paper"></div>
     <div class="bottom-actions">
-      <a id="pdf-link" class="btn" href="#">PDF להדפסה</a>
+      <button id="submit-bottom" class="primary big" type="button">סיימתי – לבדיקה</button>
     </div>
   </section>
 

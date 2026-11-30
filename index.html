@@ -2,32 +2,38 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="מבחני תרגול מקוריים למבחן המחוננים – כיתה ב' שלב א' ושלב ב', כיתה ג' שלב ב', כיתה ו' – מבחן הקבלה לחטיבה, בעברית מנוקדת, עם פתרונות וטריקים. להדפסה או לפתרון אונליין.">
-<meta name="theme-color" content="#F3F5F9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0B111A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFF9F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15131A" media="(prefers-color-scheme: dark)">
 <title>מבחני תרגול מחוננים</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F4FD8'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='white' font-family='Arial'%3E%D7%90%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235B3FD9'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='white' font-family='Arial'%3E%D7%90%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Fredoka:wght@500;600&display=swap">
 <style>
 :root{
-  --bg:#F3F5F9; --surface:#FFFFFF; --ink:#0F1B2D; --muted:#566377; --line:#D8DEE8;
-  --accent:#1F4FD8; --accent-ink:#FFFFFF; --accent-soft:#E3EAFC; --mark:#F0A81B;
-  --f-body:Heebo,"Segoe UI",system-ui,sans-serif; --f-num:Rubik,Heebo,system-ui,sans-serif;
+  --bg:#FFF9F0; --surface:#FFFFFF; --ink:#1F2937; --muted:#5B6474; --line:#EADFCF;
+  --accent:#5B3FD9; --accent-ink:#FFFFFF; --accent-soft:#EEE9FF; --accent-deep:#3F2AA8; --mark:#FFC53D;
+  --g2a:#B23A0A; --g2a-soft:#FFE6DC; --g2b:#0F766E; --g2b-soft:#D6F3EF; --g3b:#6D28D9; --g3b-soft:#EEE6FF; --g6:#1E3A8A; --g6-soft:#DFE8FB;
+  --dot:#EADFCF;
+  --f-body:Assistant,Heebo,"Segoe UI",system-ui,sans-serif; --f-num:Fredoka,Assistant,system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0B111A; --surface:#141C28; --ink:#E7ECF4; --muted:#9AA7BA; --line:#263244;
-    --accent:#7E9DFF; --accent-ink:#0B1330; --accent-soft:#1A2547; --mark:#F2B84B; color-scheme:dark;
+    --bg:#15131A; --surface:#1F1C26; --ink:#F1ECE4; --muted:#B3ABA0; --line:#36303F;
+    --accent:#A99BFF; --accent-ink:#17122E; --accent-soft:#2A2445; --accent-deep:#7D6BE8; --mark:#FFC53D;
+    --g2a:#FF9C7A; --g2a-soft:#3A2119; --g2b:#5ED3C4; --g2b-soft:#14302D; --g3b:#C4A8FF; --g3b-soft:#2B2245; --g6:#9DB8FF; --g6-soft:#1C2540;
+    --dot:#2A2530; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0B111A; --surface:#141C28; --ink:#E7ECF4; --muted:#9AA7BA; --line:#263244;
-  --accent:#7E9DFF; --accent-ink:#0B1330; --accent-soft:#1A2547; --mark:#F2B84B; color-scheme:dark;
+  --bg:#15131A; --surface:#1F1C26; --ink:#F1ECE4; --muted:#B3ABA0; --line:#36303F;
+  --accent:#A99BFF; --accent-ink:#17122E; --accent-soft:#2A2445; --accent-deep:#7D6BE8; --mark:#FFC53D;
+  --g2a:#FF9C7A; --g2a-soft:#3A2119; --g2b:#5ED3C4; --g2b-soft:#14302D; --g3b:#C4A8FF; --g3b-soft:#2B2245; --g6:#9DB8FF; --g6-soft:#1C2540;
+  --dot:#2A2530; color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -61,50 +67,156 @@ footer{margin-top:32px;color:var(--muted);font-size:.9rem}
 .t-grade{font:600 1.35rem/1.2 var(--f-num);color:var(--accent)}
 .t-stage{font-weight:700}
 .t-meta{color:var(--muted);font-size:.9rem}
-section{scroll-margin-top:12px}
 .h-grade{display:inline-block;background:var(--accent);color:var(--accent-ink);border-radius:8px;padding:0 10px;margin-inline-end:8px;font-size:.95rem;vertical-align:2px}
 .sec-lead{color:var(--muted);margin:-4px 0 14px}
 .tests.compact{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
 .card.mini{padding:12px 14px}
 .card.mini .btn{min-height:40px;padding:0 10px}
-details.who{margin:0 0 8px}
-details.who summary{cursor:pointer;font-weight:700;min-height:28px}
-details.who ul{margin-top:8px}
 .disclaimer{background:var(--accent-soft);border-inline-start:4px solid var(--mark);border-radius:10px;padding:12px 16px;margin:0 0 22px;font-size:.95rem}
+.topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);margin:-24px calc(-1*max(16px,env(safe-area-inset-left,0px))) 20px;padding:8px max(16px,env(safe-area-inset-left,0px))}
+.topbar-in{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font:600 1rem var(--f-num);color:var(--ink);text-decoration:none;margin-inline-end:auto}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);
+  color:var(--ink);text-decoration:none;font-weight:500;font-size:.92rem;white-space:nowrap}
+.chip[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+section{scroll-margin-top:64px}
+
+/* v03 identity: warm paper, a colour per track, rounded display type, pressable buttons */
+body{background-color:var(--bg);background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:22px 22px;font-size:17px}
+h1{font-weight:600;letter-spacing:-.01em}
+.card,.panel,.track{border-radius:20px;box-shadow:0 1px 0 var(--line),0 6px 18px -12px rgba(60,40,20,.25)}
+.btn{border-radius:14px;box-shadow:0 3px 0 var(--accent-deep);transition:transform .06s,box-shadow .06s}
+.btn:active{transform:translateY(3px);box-shadow:0 0 0 var(--accent-deep)}
+.btn.ghost{box-shadow:none;background:var(--surface)}
+.btn.ghost:active{transform:none}
+[data-t="g2a"]{--t:var(--g2a);--t-soft:var(--g2a-soft)} [data-t="g2b"]{--t:var(--g2b);--t-soft:var(--g2b-soft)}
+[data-t="g3b"]{--t:var(--g3b);--t-soft:var(--g3b-soft)} [data-t="g6"]{--t:var(--g6);--t-soft:var(--g6-soft)}
+.track{border:2px solid transparent;background:var(--surface);position:relative;padding:16px 16px 14px;padding-inline-start:74px;min-height:96px;justify-content:center}
+.track::before{content:attr(data-letter);position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:14px;
+  display:grid;place-items:center;background:var(--t-soft);color:var(--t);font:600 1.6rem/1 var(--f-num)}
+.track:hover{border-color:var(--t)}
+.t-grade{color:var(--t)}
+section[data-t] h2 .h-grade{background:var(--t);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) section[data-t] h2 .h-grade{color:#15131A}}
+section[data-t] .num{background:var(--t-soft);color:var(--t)}
+section[data-t] .card{border-top:4px solid var(--t)}
+.chip[data-t]::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--t);margin-inline-end:7px}
+.chip[aria-current="true"][data-t]{background:var(--t);border-color:var(--t);color:#fff}
+.chip[aria-current="true"][data-t]::before{background:#fff}
+.disclaimer{background:var(--surface);border:1px dashed var(--line);border-inline-start:4px solid var(--mark)}
+
+/* v04 information: trust row, facts strip, short AI note */
+.lead{font-size:1.08rem;color:var(--ink);opacity:.85}
+.trust{list-style:none;padding:0;margin:-8px 0 22px;display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:.93rem}
+.trust li::before{content:"✓";color:var(--accent);font-weight:700;margin-inline-end:6px}
+.note-ai{margin:-6px 0 8px;color:var(--muted);font-size:.9rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:0 0 16px;padding:0}
+.facts div{background:var(--t-soft,var(--accent-soft));border-radius:14px;padding:10px 14px}
+.facts dt{font:600 .8rem var(--f-num);color:var(--t,var(--accent));letter-spacing:.02em}
+.facts dd{margin:2px 0 0;font-size:.95rem;line-height:1.45}
+.about p{margin:0 0 10px}
+.more{margin:-6px 0 16px}
+.more summary{cursor:pointer;font-weight:700;color:var(--t,var(--accent));min-height:32px}
+.more ul{margin:6px 0 0;padding-inline-start:20px}
+
+/* v07 nav + identity fixes */
+body{background-image:none}
+section{scroll-margin-top:70px}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent-deep);outline-offset:2px}
+section[data-t] .btn{background:var(--t);box-shadow:0 3px 0 color-mix(in srgb,var(--t) 70%,#000)}
+section[data-t] .btn.ghost{background:transparent;color:var(--t);border-color:color-mix(in srgb,var(--t) 45%,transparent);box-shadow:none}
+.chip[aria-current="true"][data-t]{color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chip[aria-current="true"][data-t],:root:not([data-theme="light"]) section[data-t] .btn:not(.ghost){color:#15131A}}
+:root[data-theme="dark"] .chip[aria-current="true"][data-t],:root[data-theme="dark"] section[data-t] .btn:not(.ghost){color:#15131A}
+.track{padding-inline-start:80px}
+.track::before{top:14px;transform:none;font-size:1.3rem;width:52px;height:52px}
+@media(max-width:560px){.brand{display:none}.topbar-in{justify-content:space-between}.chips{width:100%;justify-content:space-between;gap:4px}.chip{padding:0 9px;font-size:.88rem}.chip[data-t]::before{width:7px;height:7px;margin-inline-end:5px}
+  .facts{grid-template-columns:1fr 1fr}}
+.resume-link{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none;padding:0 18px;margin-bottom:16px}
+.status{font:600 .8rem var(--f-num);border-radius:999px;padding:2px 10px;background:var(--accent-soft);color:var(--accent);align-self:flex-start}
+.status.done{background:var(--ok-soft,#E3F4E8);color:var(--ok,#157A3C)}
+.chip,.card.mini .btn,.more summary{min-height:44px}
+.more summary{padding-block:8px}
+@media(max-width:560px){.card.mini .btns{gap:6px}}
+@media(max-width:560px){h2{margin-top:24px}.sec-lead{margin-bottom:10px}.card{padding:12px 16px;gap:6px}.trust{margin-bottom:14px}}
+.hero{background:#2B2260;color:#FFF9F0;border-radius:28px;padding:28px 30px;display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center;margin-bottom:24px}
+.hero h1{font-size:clamp(1.9rem,5vw,2.7rem)}
+.hero .lead{color:#FFF9F0;opacity:.95;margin-bottom:22px}
+.hero .trust{color:#E6DEFF;margin-bottom:0}.hero .trust li::before{color:#FFC53D}
+.hero-art{width:100%;height:auto;color:#CFC3FF}
+@media(max-width:720px){.hero{grid-template-columns:1fr;padding:20px;border-radius:22px;gap:10px}.hero-art{order:-1;max-height:96px}.hero .lead{margin-bottom:18px}}
+/* r10 */
+.tracks{grid-template-columns:1fr 1fr}
+@media(max-width:560px){.hero{padding:14px 16px;gap:6px;margin-bottom:14px}.hero h1{font-size:1.5rem;margin:0}.hero .lead{font-size:.95rem;line-height:1.4;margin-bottom:8px}
+  .hero-art{max-height:58px}.hero .trust{margin:0;font-size:.82rem;gap:0 12px;line-height:1.5}
+  .tracks{gap:10px;margin-bottom:14px}.track{padding:10px 12px 12px;min-height:0;justify-content:flex-start}
+  .track::before{position:static;transform:none;width:36px;height:36px;border-radius:11px;font-size:1.05rem;margin-bottom:4px}
+  .track{padding-inline-start:12px}.t-grade{font-size:1.15rem}.t-stage{line-height:1.25;font-size:.95rem}.t-meta{font-size:.82rem;line-height:1.35}}
+/* r13 */
+@media(max-width:560px){#g2a .tests{gap:10px}#g2a .card{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center}#g2a .card p{grid-column:1/-1;font-size:.85rem;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#g2a .card h3{font-size:1rem}#g2a .card .btns{grid-column:1/-1}
+  #g2a .card .status{grid-column:1/-1}.facts div{padding:8px 12px}}
+/* r15 */
+h2[id]{scroll-margin-top:76px}
+@media(max-width:560px){.tests.compact{grid-template-columns:1fr 1fr}.card.mini{padding:10px}.card.mini .btns{flex-wrap:nowrap}.card.mini .btn{padding:0 6px;min-width:0;font-size:.95rem}
+  .facts{grid-template-columns:1fr;gap:0;background:var(--t-soft);border-radius:14px;padding:6px 12px}.facts div{display:grid;grid-template-columns:86px 1fr;gap:8px;padding:5px 0;background:none;border-radius:0}.facts dd{margin:0;font-size:.92rem}.facts dt{padding-top:2px}
+  #g2a .card .btn{min-height:44px}}
+/* r19 */
+.track{background:var(--t-soft);border:2px solid color-mix(in srgb,var(--t) 30%,transparent);box-shadow:0 3px 0 color-mix(in srgb,var(--t) 30%,transparent)}
+.track::before{background:var(--t);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .track::before{color:#15131A}}
+:root[data-theme="dark"] .track::before{color:#15131A}
+.track::after{content:"←";position:absolute;inset-inline-end:14px;bottom:8px;color:var(--t);font-weight:700;font-size:1.15rem}
+.t-meta{color:var(--ink);opacity:1;padding-inline-end:22px}
+section[data-t] .card{border-top:1px solid var(--line)}
+section[data-t] .sec-lead a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--t);text-decoration:none;border-bottom:2px solid color-mix(in srgb,var(--t) 35%,transparent);min-height:36px}
 </style>
 </head>
 <body>
-<main>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top">מבחני תרגול למחוננים</a>
+    <nav class="chips" aria-label="מעבר לפי מבחן">
+      <a class="chip" href="#g2a" data-t="g2a">ב' · א'</a><a class="chip" href="#g2b" data-t="g2b">ב' · ב'</a><a class="chip" href="#g3b" data-t="g3b">כיתה ג'</a><a class="chip" href="#g6" data-t="g6">כיתה ו'</a><a class="chip" href="quiz.html">אונליין</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <div class="hero"><div class="hero-text">
   <h1>מבחני תרגול למחוננים</h1>
-  <p class="lead">מבחני תרגול מקוריים בעברית (מנוקדים לכיתה ב', ניקוד חלקי לכיתה ג', בלי ניקוד לכיתה ו'), במבנה של המבחנים הרשמיים של משרד החינוך – להדפסה (PDF) או לפתרון אונליין בדפדפן, עם ציון, פתרונות, הסבר וטריק לכל שאלה.</p>
+  <p class="lead">מבחני תרגול מקוריים במבנה של מבחני המחוננים של משרד החינוך – לפתרון אונליין עם ציון והסבר, או להדפסה.</p>
+  <ul class="trust" aria-label="מה מקבלים">
+    <li>32 מבחנים, 4 מסלולים</li><li>ציון, פתרון וטריק לכל שאלה</li><li>חינם, בלי הרשמה, שום דבר לא נשלח</li>
+  </ul>
 
+  </div>
+    <svg class="hero-art" viewBox="0 0 420 150" role="img" aria-label="חידת צורות: מה הצורה הבאה?">
+      <g fill="none" stroke="currentColor" stroke-width="3"><rect x="322" y="28" width="86" height="94" rx="18"/><rect x="220" y="28" width="86" height="94" rx="18"/><rect x="118" y="28" width="86" height="94" rx="18"/><rect x="16" y="28" width="86" height="94" rx="18" stroke-dasharray="9 8"/></g>
+      <circle cx="365" cy="75" r="26" fill="#FFC53D"/><circle cx="365" cy="48" r="7" fill="#FF7A5C"/>
+      <path d="M263 47l29 50h-58z" fill="#3CC9BB"/><circle cx="292" cy="75" r="7" fill="#FF7A5C"/>
+      <rect x="137" y="51" width="48" height="48" rx="6" fill="#B79CFF"/><circle cx="161" cy="110" r="7" fill="#FF7A5C"/>
+      <text x="59" y="94" text-anchor="middle" font-size="56" font-weight="600" fill="currentColor" font-family="Fredoka,Arial">?</text>
+    </svg>
+  </div>
+  <p id="resume" hidden></p>
   <nav class="tracks" aria-label="בחירת מבחן">
     <p class="tracks-q">לאיזה מבחן מתכוננים?</p>
-    <a class="track" href="#g2a"><span class="t-grade">כיתה ב'</span><span class="t-stage">שלב א' – מבחן הסינון</span><span class="t-meta">בבית הספר, בדצמבר · 8 מבחנים</span></a>
-    <a class="track" href="#g2b"><span class="t-grade">כיתה ב'</span><span class="t-stage">שלב ב' – מבחן האיתור</span><span class="t-meta">במרכז בחינה, במרץ–אפריל · 8 מבחנים</span></a>
-    <a class="track" href="#g3b"><span class="t-grade">כיתה ג'</span><span class="t-stage">שלב ב' – מבחן האיתור</span><span class="t-meta">ישר לשלב ב', בהרשמה של ההורים · 8 מבחנים</span></a>
-    <a class="track" href="#g6"><span class="t-grade">כיתה ו'</span><span class="t-stage">מבחן קבלה לתוכנית מחוננים בחטיבה</span><span class="t-meta">ממוחשב, 6 פרקים, 90 דקות · 8 מבחנים</span></a>
+    <a class="track" href="#g2a" data-t="g2a" data-letter="ב1"><span class="t-grade">כיתה ב'</span><span class="t-stage">שלב א' – מבחן הסינון</span><span class="t-meta">בבית הספר, בדצמבר · 8 מבחנים</span></a>
+    <a class="track" href="#g2b" data-t="g2b" data-letter="ב2"><span class="t-grade">כיתה ב'</span><span class="t-stage">שלב ב' – מבחן האיתור</span><span class="t-meta">במרכז בחינה, במרץ–אפריל · 8 מבחנים</span></a>
+    <a class="track" href="#g3b" data-t="g3b" data-letter="ג"><span class="t-grade">כיתה ג'</span><span class="t-stage">שלב ב' – מבחן האיתור</span><span class="t-meta">ישר לשלב ב', בהרשמה של ההורים · 8 מבחנים</span></a>
+    <a class="track" href="#g6" data-t="g6" data-letter="ו"><span class="t-grade">כיתה ו'</span><span class="t-stage">מבחן קבלה לתוכנית מחוננים בחטיבה</span><span class="t-meta">ממוחשב, 6 פרקים, 90 דקות · 8 מבחנים</span></a>
   </nav>
 
-  <aside class="disclaimer" role="note" aria-label="הבהרה">
-    <strong>הבהרה:</strong> זהו פרויקט תחביב, שנועד להדגים איך אפשר להשתמש במודלי שפה (LLM) כדי ליצור עזרי למידה.
-    המבחנים נוצרו בעזרת בינה מלאכותית ונבדקו, אבל ייתכנו בהם טעויות (גם בניקוד).
-    אין זה חומר רשמי של משרד החינוך, ואין לו קשר לגוף הבוחן. השימוש בחומרים הוא על אחריות המשתמש בלבד, ואני לא לוקח אחריות על התוכן, על נכונותו או על כל תוצאה של השימוש בו.
-  </aside>
+  <p class="note-ai">פרויקט תחביב, לא חומר רשמי. המבחנים נכתבו בעזרת בינה מלאכותית ונבדקו, אבל ייתכנו טעויות. <a href="#about">עוד על האתר</a></p>
 
-  <details class="panel who">
-    <summary>מי ניגש לאיזה מבחן?</summary>
-    <ul>
-      <li><strong>כיתה ב':</strong> כל התלמידים נבחנים ב<strong>שלב א'</strong> בבית הספר (בדצמבר). כ-15% מופנים ל<strong>שלב ב'</strong> – מבחן האיתור, במרכז בחינה (מרץ–אפריל).</li>
-      <li><strong>כיתה ג':</strong> מתשפ"ה אפשר להיבחן לראשונה בכיתה ב' <em>או</em> בכיתה ג', ומשרד החינוך ממליץ על כיתה ג'. בכיתה ג' ההורים מגישים בקשה בפורטל ההורים, והילד ניגש ישר ל<strong>שלב ב'</strong>.</li>
-      <li><strong>כיתה ו' (לקראת חטיבת הביניים):</strong> מבחן נפרד, <strong>ממוחשב</strong>, לכל מי שרוצה כיתת מחוננים בחטיבה – גם מי שכבר למד בכיתת מחוננים ביסודי. ההורים נרשמים בפורטל (בתשפ"ז עד 30.11.2026, 60 ₪), והמבחן בינואר. מבחן חוזר – בכיתות ז'–ט'.</li>
-      <li>מבחן חוזר ביסודי – רק בכיתה ד'. הפרטים המעודכנים: <a href="https://meyda.education.gov.il/files/gifted/itur_instruction_general.pdf" rel="noreferrer">חוזר משרד החינוך על מבחני האיתור</a>.</li>
-    </ul>
-  </details>
 
-  <section id="g2a">
+  <section id="g2a" data-t="g2a">
     <h2><span class="h-grade">כיתה ב'</span> שלב א' – מבחן הסינון</h2>
-    <p class="sec-lead">כ-30 שאלות בשני חלקים: הבנת הנקרא (2 קטעים) וחשבון. המבחן האמיתי נמשך כ-40 דקות. <a href="quiz.html#track-g2a">כל המבחנים אונליין</a></p>
+    <p class="sec-lead"><a href="quiz.html#track-g2a">כל המבחנים אונליין ←</a></p>
+    <dl class="facts"><div><dt>מי</dt><dd>כל תלמידי כיתה ב׳</dd></div><div><dt>איפה ומתי</dt><dd>בבית הספר, בדצמבר</dd></div><div><dt>מה במבחן</dt><dd>כ-30 שאלות: הבנת הנקרא וחשבון</dd></div><div><dt>זמן</dt><dd>כ-40 דקות · טקסט מנוקד</dd></div></dl>
+    <details class="more"><summary>מה בדיוק במבחן?</summary><ul><li><strong>חלק ראשון – הבנת הנקרא:</strong> 2 קטעים (מידעי/הוראות + סיפור), 12 שאלות.</li>
+      <li><strong>חלק שני – חשבון:</strong> תרגילים (כולל חילוק), מספר חסר ואי-שוויונות, 4 בעיות מילוליות, חידות ציורים, תרגילי משולשים (∆ = ספרה חסרה).</li></ul></details>
     <ul class="tests">
     <li class="card"><span class="num">מבחן 1</span><h3>הדולפין · שאלה אחת קטנה</h3><p>כינוי גוף, כותרת, סדר אירועים · שעון, שרשרת השוואות, פי כמה</p><div class="btns"><a class="btn" href="quiz.html#test-1">פתרון אונליין</a><a class="btn ghost" href="pdf/test_1.pdf">PDF להדפסה</a></div></li>
     <li class="card"><span class="num">מבחן 2</span><h3>קורי העכביש · מה מסתתר במחסן?</h3><p>סיפור עם תפנית, השלמה פתוחה · חשבתי על מספר, מטבעות, סדרה מתחלפת</p><div class="btns"><a class="btn" href="quiz.html#test-2">פתרון אונליין</a><a class="btn ghost" href="pdf/test_2.pdf">PDF להדפסה</a></div></li>
@@ -117,9 +229,11 @@ details.who ul{margin-top:8px}
     </ul>
   </section>
 
-  <section id="g2b">
+  <section id="g2b" data-t="g2b">
     <h2><span class="h-grade">כיתה ב'</span> שלב ב' – מבחן האיתור</h2>
-    <p class="sec-lead">46 שאלות ב-6 חלקים: מילים, משפטים, בעיות, מספרים בצורות, צורות, סדרות והיגיון. <a href="quiz.html#track-g2b">כל המבחנים אונליין</a></p>
+    <p class="sec-lead"><a href="quiz.html#track-g2b">כל המבחנים אונליין ←</a></p>
+    <dl class="facts"><div><dt>מי</dt><dd>כ-15% מכיתה ב׳, לפי תוצאות שלב א׳</dd></div><div><dt>איפה ומתי</dt><dd>במרכז בחינה, מרץ–אפריל</dd></div><div><dt>מה במבחן</dt><dd>46 שאלות ב-6 חלקים: מילים, משפטים, בעיות, צורות, סדרות</dd></div><div><dt>תשובות</dt><dd>4 אפשרויות, מסמנים X · טקסט מנוקד</dd></div></dl>
+    <details class="more"><summary>מה בדיוק במבחן?</summary><ul><li><strong>6 חלקים, 46 שאלות</strong>, בכל אחת 4 תשובות ממוספרות (מסמנים X במשבצת). כל חלק נפתח בדוגמה פתורה.</li><li>1 – מה הקשר בין המילים (אנלוגיות) · 2 – המילים החסרות במשפט · 3 – בעיות מילוליות · 4 – המספר החסר בצורה · 5 – הצורה הבאה (סדרות, מטריצות, שטיחים) · 6 – סדרות מספרים, הסקה, סידור ויוצא דופן.</li></ul></details>
     <ul class="tests compact">
     <li class="card mini"><span class="num">מבחן 1</span><div class="btns"><a class="btn" href="quiz.html#test-b1">אונליין</a><a class="btn ghost" href="pdf/test_b1.pdf">PDF</a></div></li>
     <li class="card mini"><span class="num">מבחן 2</span><div class="btns"><a class="btn" href="quiz.html#test-b2">אונליין</a><a class="btn ghost" href="pdf/test_b2.pdf">PDF</a></div></li>
@@ -132,9 +246,11 @@ details.who ul{margin-top:8px}
     </ul>
   </section>
 
-  <section id="g3b">
+  <section id="g3b" data-t="g3b">
     <h2><span class="h-grade">כיתה ג'</span> שלב ב' – מבחן האיתור</h2>
-    <p class="sec-lead">46 שאלות באותם 6 חלקים כמו בכיתה ב', ברמה של כיתה ג': מילים נדירות יותר, מספרים עד 1,000, שני כללים בצורות. ניקוד חלקי. <a href="quiz.html#track-g3b">כל המבחנים אונליין</a></p>
+    <p class="sec-lead"><a href="quiz.html#track-g3b">כל המבחנים אונליין ←</a></p>
+    <dl class="facts"><div><dt>מי</dt><dd>ילדי כיתה ג׳ שההורים רשמו בפורטל ההורים (המשרד ממליץ להיבחן בכיתה ג׳)</dd></div><div><dt>איפה</dt><dd>ישר לשלב ב׳, במרכז בחינה</dd></div><div><dt>מה במבחן</dt><dd>46 שאלות ב-6 חלקים כמו בכיתה ב׳, ברמה של כיתה ג׳: מספרים עד 1,000, שני כללים בצורות</dd></div><div><dt>תשובות</dt><dd>4 אפשרויות · ניקוד חלקי</dd></div></dl>
+    <details class="more"><summary>מה בדיוק במבחן?</summary><ul><li><strong>6 חלקים, 46 שאלות</strong>, בכל אחת 4 תשובות ממוספרות (מסמנים X במשבצת). כל חלק נפתח בדוגמה פתורה.</li><li>1 – מה הקשר בין המילים (אנלוגיות) · 2 – המילים החסרות במשפט · 3 – בעיות מילוליות · 4 – המספר החסר בצורה · 5 – הצורה הבאה (סדרות, מטריצות, שטיחים) · 6 – סדרות מספרים, הסקה, סידור ויוצא דופן.</li><li><strong>מה שונה בכיתה ג':</strong> אנלוגיות עם אוצר מילים נדיר וידע עולם (גורי חיות, חומר גלם ← מוצר); משפטים עם עד 3 חסרים ומילות קישור כמו "אִלּוּ", "אַמְנָם…אַךְ", "עֵקֶב"; בעיות עם 2–3 שלבים, שברים ומספרים עד 1,000; צורות עם שני כללים בבת אחת. רוב הטקסט בלי ניקוד – רק מילים נדירות מנוקדות.</li></ul></details>
     <ul class="tests compact">
     <li class="card mini"><span class="num">מבחן 1</span><div class="btns"><a class="btn" href="quiz.html#test-g3b1">אונליין</a><a class="btn ghost" href="pdf/test_g3b1.pdf">PDF</a></div></li>
     <li class="card mini"><span class="num">מבחן 2</span><div class="btns"><a class="btn" href="quiz.html#test-g3b2">אונליין</a><a class="btn ghost" href="pdf/test_g3b2.pdf">PDF</a></div></li>
@@ -147,10 +263,12 @@ details.who ul{margin-top:8px}
     </ul>
   </section>
 
-  <section id="g6">
+  <section id="g6" data-t="g6">
     <h2><span class="h-grade">כיתה ו'</span> מבחן קבלה לתוכנית מחוננים בחטיבה</h2>
-    <p class="sec-lead">60 שאלות ב-6 פרקים: הקשר מילולי, סדרות, אנלוגיות, היגיון, בעיות בחשבון וצורות. בסדרות וברוב החשבון <strong>מקלידים</strong> את התשובה, כמו במבחן הממוחשב. בלי ניקוד. <a href="quiz.html#track-g6">כל המבחנים אונליין</a></p>
-    <p class="sec-lead">המבחנים מבוססים על ההדגמה הרשמית של משרד החינוך לכיתות ו'–ט' ועל דוגמאות החינם של אתרי ההכנה – אף שאלה לא הועתקה. <a href="https://github.com/raficohen17/shlav_aleph/blob/main/docs/stage_g6/HOW_MADE.md">איך נוצרו ונבדקו</a></p>
+    <p class="sec-lead"><a href="quiz.html#track-g6">כל המבחנים אונליין ←</a></p>
+    <dl class="facts"><div><dt>מי</dt><dd>כל מי שרוצה כיתת מחוננים בחטיבה – גם מי שכבר למד בכיתת מחוננים</dd></div><div><dt>הרשמה</dt><dd>ההורים, בפורטל ההורים – בתשפ״ז עד 30.11.2026, ‏60 ₪</dd></div><div><dt>מתי</dt><dd>בינואר, על מחשב, 90 דקות</dd></div><div><dt>מה במבחן</dt><dd>60 שאלות ב-6 פרקים · בסדרות וברוב החשבון מקלידים · בלי ניקוד</dd></div></dl>
+    <details class="more"><summary>מה בדיוק במבחן?</summary><ul><li><strong>6 פרקים, 60 שאלות, 90 דקות</strong> (כ-15 דקות לפרק). במבחן האמיתי – על מחשב.</li>
+      <li>1 – הקשר מילולי: השלמת משפטים עם צירופים שלמים, מילת תפל, המשפט הבא בסיפור · 2 – סדרות (גם עם מספרים שליליים, טבלאות וטבעות) · 3 – אנלוגיות עם קשרים מופשטים · 4 – היגיון: מה נכון בהכרח, סידור, משחק ניחושים, אמת ושקר, קרבה משפחתית · 5 – בעיות בחשבון (אחוזים, מהירות, הספק, פעולות מומצאות) · 6 – צורות עם 2–3 כללים בבת אחת.</li></ul></details>
     <ul class="tests compact">
     <li class="card mini"><span class="num">מבחן 1</span><div class="btns"><a class="btn" href="quiz.html#test-g6t1">אונליין</a><a class="btn ghost" href="pdf/test_g6t1.pdf">PDF</a></div></li>
     <li class="card mini"><span class="num">מבחן 2</span><div class="btns"><a class="btn" href="quiz.html#test-g6t2">אונליין</a><a class="btn ghost" href="pdf/test_g6t2.pdf">PDF</a></div></li>
@@ -163,28 +281,6 @@ details.who ul{margin-top:8px}
     </ul>
   </section>
 
-  <h2>מבנה המבחנים</h2>
-  <div class="panel">
-    <p><strong>כיתה ב' · שלב א':</strong></p>
-    <ul>
-      <li><strong>חלק ראשון – הבנת הנקרא:</strong> 2 קטעים (מידעי/הוראות + סיפור), 12 שאלות.</li>
-      <li><strong>חלק שני – חשבון:</strong> תרגילים (כולל חילוק), מספר חסר ואי-שוויונות, 4 בעיות מילוליות, חידות ציורים, תרגילי משולשים (∆ = ספרה חסרה).</li>
-    </ul>
-    <p><strong>שלב ב' (כיתה ב' וכיתה ג'):</strong></p>
-    <ul>
-      <li><strong>6 חלקים, 46 שאלות</strong>, בכל אחת 4 תשובות ממוספרות (מסמנים X במשבצת). כל חלק נפתח בדוגמה פתורה.</li>
-      <li>1 – מה הקשר בין המילים (אנלוגיות) · 2 – המילים החסרות במשפט · 3 – בעיות מילוליות · 4 – המספר החסר בצורה · 5 – הצורה הבאה (סדרות, מטריצות, שטיחים) · 6 – סדרות מספרים, הסקה, סידור ויוצא דופן.</li>
-      <li><strong>מה שונה בכיתה ג':</strong> אנלוגיות עם אוצר מילים נדיר וידע עולם (גורי חיות, חומר גלם ← מוצר); משפטים עם עד 3 חסרים ומילות קישור כמו "אִלּוּ", "אַמְנָם…אַךְ", "עֵקֶב"; בעיות עם 2–3 שלבים, שברים ומספרים עד 1,000; צורות עם שני כללים בבת אחת. רוב הטקסט בלי ניקוד – רק מילים נדירות מנוקדות.</li>
-    </ul>
-    <p><strong>כיתה ו' – מבחן הקבלה לחטיבה:</strong></p>
-    <ul>
-      <li><strong>6 פרקים, 60 שאלות, 90 דקות</strong> (כ-15 דקות לפרק). במבחן האמיתי – על מחשב.</li>
-      <li>1 – הקשר מילולי: השלמת משפטים עם צירופים שלמים, מילת תפל, המשפט הבא בסיפור · 2 – סדרות (גם עם מספרים שליליים, טבלאות וטבעות) · 3 – אנלוגיות עם קשרים מופשטים · 4 – היגיון: מה נכון בהכרח, סידור, משחק ניחושים, אמת ושקר, קרבה משפחתית · 5 – בעיות בחשבון (אחוזים, מהירות, הספק, פעולות מומצאות) · 6 – צורות עם 2–3 כללים בבת אחת.</li>
-    </ul>
-    <p><strong>איך נבדקו:</strong> כל מבחן נפתר "עיוור" (בלי מפתח) על ידי מודל נפרד, וכל ציור נבדק כדי לוודא שהוא לא מטעה. אין בהם שאלות מהמבחנים שמהם למדנו את הסוגים.</p>
-    <p><strong>אונליין:</strong> מקיפים תשובה בלחיצה או כותבים מספר, ובסוף מקבלים ציון, תשובות נכונות והסבר. אפשר להפעיל "בדיקה מיד אחרי כל תשובה" לתרגול. הכול נשאר בדפדפן – שום דבר לא נשלח.</p>
-  </div>
-
   <h2>טיפים לילד</h2>
   <div class="panel">
     <ol>
@@ -196,6 +292,14 @@ details.who ul{margin-top:8px}
     </ol>
   </div>
 
+  <h2 id="about">על האתר</h2>
+  <div class="panel about">
+    <p><strong>כיתה ו':</strong> המבחנים מבוססים על ההדגמה הרשמית של משרד החינוך לכיתות ו'–ט' ועל דוגמאות החינם של אתרי ההכנה – אף שאלה לא הועתקה. <a href="https://github.com/raficohen17/shlav_aleph/blob/main/docs/stage_g6/HOW_MADE.md">איך נוצרו ונבדקו</a></p>
+    <p><strong>הבהרה:</strong> זהו פרויקט תחביב, שנועד להדגים איך אפשר להשתמש במודלי שפה (LLM) כדי ליצור עזרי למידה. המבחנים נוצרו בעזרת בינה מלאכותית ונבדקו, אבל ייתכנו בהם טעויות (גם בניקוד). אין זה חומר רשמי של משרד החינוך, ואין לו קשר לגוף הבוחן. השימוש בחומרים הוא על אחריות המשתמש בלבד, ואני לא לוקח אחריות על התוכן, על נכונותו או על כל תוצאה של השימוש בו.</p>
+    <p><strong>איך נבדקו:</strong> כל מבחן נפתר "עיוור" (בלי מפתח) על ידי מודל נפרד, וכל ציור נבדק כדי לוודא שהוא לא מטעה. אין בהם שאלות מהמבחנים שמהם למדנו את הסוגים.</p>
+    <p><strong>אונליין:</strong> מקיפים תשובה בלחיצה או כותבים מספר, ובסוף מקבלים ציון, תשובות נכונות והסבר. הכול נשאר בדפדפן – שום דבר לא נשלח.</p>
+  </div>
+
   <footer>
     התוכן מקורי. המבחנים הרשמיים לא כלולים כאן –
     <a href="https://meyda.education.gov.il/files/Rama/gifted-students-heb-2025.pdf" rel="noreferrer">המבחן הרשמי של תשפ"ה</a> ·
@@ -204,5 +308,6 @@ details.who ul{margin-top:8px}
     איך נוצרו המבחנים: <a href="https://github.com/raficohen17/shlav_aleph/blob/main/HOW_TO_CREATE_PDFS.md" rel="noreferrer">HOW_TO_CREATE_PDFS.md</a>.
   </footer>
 </main>
+<script src="site.js"></script>
 </body>
 </html>
