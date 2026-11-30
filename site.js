@@ -3,16 +3,22 @@
   'use strict';
   const chips = [...document.querySelectorAll('.chips a[href^="#"]')];
   const byId = Object.fromEntries(chips.map((a) => [a.getAttribute('href').slice(1), a]));
-  if (!('IntersectionObserver' in window)) return;
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      chips.forEach((a) => a.removeAttribute('aria-current'));
-      const a = byId[e.target.id];
-      if (a) { a.setAttribute('aria-current', 'true'); a.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+  const secs = Object.keys(byId).map((id) => document.getElementById(id)).filter(Boolean);
+  let queued = false;
+  // current = the last section whose heading has passed the bar; none while the intro is on screen
+  function mark() {
+    queued = false;
+    const line = 120;
+    let cur = null;
+    secs.forEach((el) => { const r = el.getBoundingClientRect(); if (r.top <= line && r.bottom > line) cur = el.id; });
+    chips.forEach((a) => {
+      const on = a === byId[cur];
+      if (on === (a.getAttribute('aria-current') === 'true')) return;
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });
-  }, { rootMargin: '-30% 0px -60% 0px' });
-  Object.keys(byId).forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+  }
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+  mark();
 })();
 
 // Home page: saved progress from the online quiz (localStorage written by quiz.js); nothing is sent anywhere.

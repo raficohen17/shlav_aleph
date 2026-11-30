@@ -236,3 +236,6 @@ button.small.ready{background:var(--t,var(--accent))}
 .resume-link{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none;padding:0 18px;margin-bottom:14px}
 .pick-status{align-self:flex-start;font-size:.82rem;font-weight:700;line-height:1.5;border-radius:999px;padding:1px 9px;background:var(--accent-soft);color:var(--accent)}
 .pick-status.done{background:var(--ok-soft);color:var(--ok)}
+
+/* r19 */
+.pick-btn{border-top:1px solid var(--line);background:linear-gradient(var(--surface),var(--surface)) padding-box}

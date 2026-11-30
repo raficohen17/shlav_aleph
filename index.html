@@ -155,13 +155,22 @@ section[data-t] .btn.ghost{background:transparent;color:var(--t);border-color:co
   .track::before{position:static;transform:none;width:36px;height:36px;border-radius:11px;font-size:1.05rem;margin-bottom:4px}
   .track{padding-inline-start:12px}.t-grade{font-size:1.15rem}.t-stage{line-height:1.25;font-size:.95rem}.t-meta{font-size:.82rem;line-height:1.35}}
 /* r13 */
-@media(max-width:560px){#g2a .tests{gap:10px}#g2a .card{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center}#g2a .card p{display:none}#g2a .card h3{font-size:1rem}#g2a .card .btns{grid-column:1/-1}
+@media(max-width:560px){#g2a .tests{gap:10px}#g2a .card{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center}#g2a .card p{grid-column:1/-1;font-size:.85rem;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#g2a .card h3{font-size:1rem}#g2a .card .btns{grid-column:1/-1}
   #g2a .card .status{grid-column:1/-1}.facts div{padding:8px 12px}}
 /* r15 */
 h2[id]{scroll-margin-top:76px}
 @media(max-width:560px){.tests.compact{grid-template-columns:1fr 1fr}.card.mini{padding:10px}.card.mini .btns{flex-wrap:nowrap}.card.mini .btn{padding:0 6px;min-width:0;font-size:.95rem}
   .facts{grid-template-columns:1fr;gap:0;background:var(--t-soft);border-radius:14px;padding:6px 12px}.facts div{display:grid;grid-template-columns:86px 1fr;gap:8px;padding:5px 0;background:none;border-radius:0}.facts dd{margin:0;font-size:.92rem}.facts dt{padding-top:2px}
   #g2a .card .btn{min-height:44px}}
+/* r19 */
+.track{background:var(--t-soft);border:2px solid color-mix(in srgb,var(--t) 30%,transparent);box-shadow:0 3px 0 color-mix(in srgb,var(--t) 30%,transparent)}
+.track::before{background:var(--t);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .track::before{color:#15131A}}
+:root[data-theme="dark"] .track::before{color:#15131A}
+.track::after{content:"←";position:absolute;inset-inline-end:14px;bottom:8px;color:var(--t);font-weight:700;font-size:1.15rem}
+.t-meta{color:var(--ink);opacity:1;padding-inline-end:22px}
+section[data-t] .card{border-top:1px solid var(--line)}
+section[data-t] .sec-lead a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--t);text-decoration:none;border-bottom:2px solid color-mix(in srgb,var(--t) 35%,transparent);min-height:36px}
 </style>
 </head>
 <body>
