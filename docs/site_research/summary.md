@@ -4,7 +4,7 @@
 
 ## How far to trust the numbers
 - Judges are LLM agents looking at screenshots and code. No parent or child has used the new design.
-- Rounds 1-7: changes were stacked with no keep/revert step, and the judges were told the change and the hypothesis. Those scores are discarded. All seven versions were re-scored blind (random ids, no change notes).
+- Rounds 1-6 (versions v02-v07): changes were stacked with no keep/revert step, and the judges were told the change and the hypothesis. Those scores are discarded. In round 7 all seven versions (v01-v07) were re-scored blind (random ids, no change notes).
 - Judge noise: the same version scored twice differed by 0.20, 0, 0, 0 and 0.32. So the total gain (about +1.0) is real; single steps below about 0.3 are not measurable this way.
 - Rounds 8-20: prediction written first (`protocol.md`), then measured in a browser (`audit.py`) or put to a blind A/B vote with random sides, 3 judges. A/B judges often preferred the same side for the same reason, so 3/3 is not three independent proofs.
 - One rule was amended before any vote: page height may grow up to 10% per round.
