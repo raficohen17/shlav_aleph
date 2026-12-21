@@ -12,8 +12,16 @@
   const $ = (sel, el = document) => el.querySelector(sel);
   const trackOf = (test) => (G.parseTestId(test.id) || { track: G.TRACKS[0] }).track;
   const limitOf = (test) => (trackOf(test).minutes ? trackOf(test).minutes * 60 : Infinity);
-  // a learning test explains every option right after it is chosen (explanations in docs/learning/<id>.json)
+  // a test with explanations (docs/learning/<id>.json) runs in learning mode by default:
+  // every choice is explained right away. The child can switch it to test mode (timer, checking at the end).
   const isLearn = (test) => Array.isArray(test.learn);
+  const MODE_LEARN = 'learn';
+  const MODE_TEST = 'test';
+  /** The mode a test opens in: the one saved with its answers, else learning when it has explanations. */
+  function modeOf(test, saved) {
+    if (!isLearn(test)) return MODE_TEST;
+    return saved && saved.mode === MODE_TEST ? MODE_TEST : MODE_LEARN;
+  }
 
   const ui = {
     picker: $('#picker'), list: $('#test-list'), runner: $('#runner'), paper: $('#paper'),
@@ -33,7 +41,7 @@
     if (!current) return;
     const data = {
       answers: current.items.map((it) => it.response),
-      startedAt: current.startedAt, submitted: current.submitted,
+      startedAt: current.startedAt, submitted: current.submitted, mode: current.mode,
       elapsed: current.submitted ? current.elapsed : (Date.now() - current.startedAt) / 1000,
     };
     try { localStorage.setItem(storeKey(current.test.id), JSON.stringify(data)); } catch (e) { /* private mode */ }
@@ -42,7 +50,7 @@
 
   // ---------- picker ----------
   // one test card; returns the saved progress so the picker can offer "continue"
-  function pickCard(t, track) {
+  function pickCard(t, track, tagLearn) {
     const saved = load(t.id);
     const li = document.createElement('li');
     li.className = 'pick';
@@ -50,8 +58,8 @@
     const n = saved && Array.isArray(saved.answers) ? saved.answers.filter((x) => x != null && String(x).trim() !== '').length : 0;
     const status = !saved ? '' : saved.submitted ? '<span class="pick-status done">✓ נבדק</span>' : n ? '<span class="pick-status">' + n + '/' + t.questions + ' בהתקדמות</span>' : '';
     li.innerHTML =
-      '<a class="pick-btn' + (isLearn(t) ? ' learn' : '') + '" href="#test-' + t.id + '"><span class="pick-num">מבחן ' + G.parseTestId(t.id).num +
-      (isLearn(t) ? ' <span class="learn-tag">לימודי</span>' : '') + '</span>' +
+      '<a class="pick-btn' + (tagLearn && isLearn(t) ? ' learn' : '') + '" href="#test-' + t.id + '"><span class="pick-num">מבחן ' + G.parseTestId(t.id).num +
+      (tagLearn && isLearn(t) ? ' <span class="learn-tag">לימודי</span>' : '') + '</span>' +
       '<span class="pick-meta">' + t.questions + ' שאלות</span>' + status + '</a>';
     ui.list.appendChild(li);
     return saved && !saved.submitted && n ? saved : null;
@@ -70,8 +78,9 @@
       head.id = 'track-' + tr.key;
       head.innerHTML = '<h2>' + tr.grade + ' · ' + tr.stage + '</h2>';
       ui.list.appendChild(head);
-      // learning tests first, under their own label, when the track has any
-      const groups = tests.some(isLearn)
+      // learning tests first, under their own label, when only some tests of the track have explanations
+      const mixed = tests.some(isLearn) && !tests.every(isLearn);
+      const groups = mixed
         ? [['מבחני לימוד', 'הסבר מיד אחרי כל תשובה', tests.filter(isLearn)], ['מבחני תרגול', 'הבדיקה בסוף, כמו במבחן האמיתי', tests.filter((t) => !isLearn(t))]]
         : [[null, null, tests]];
       groups.forEach(([label, note, list]) => {
@@ -83,7 +92,7 @@
           ui.list.appendChild(sub);
         }
         list.forEach((t) => {
-          const open = pickCard(t, tr.key);
+          const open = pickCard(t, tr.key, mixed);
           if (open && (!resume || open.startedAt > resume.at)) resume = { at: open.startedAt, t };
         });
       });
@@ -191,17 +200,14 @@
       startedAt: saved && !saved.submitted && saved.elapsed != null ? Date.now() - saved.elapsed * 1000 : saved && saved.startedAt ? saved.startedAt : Date.now(),
       elapsed: saved && saved.elapsed ? saved.elapsed : null,
     };
-    if (isLearn(test)) built.items.forEach((it, i) => { it.learn = test.learn[i]; });
+    current.mode = modeOf(test, saved);
+    const learnOn = current.mode === MODE_LEARN;
+    if (learnOn) built.items.forEach((it, i) => { it.learn = test.learn[i]; });
     ui.paper.innerHTML = '';
-    if (isLearn(test)) {
-      const banner = document.createElement('p');
-      banner.className = 'learn-banner';
-      banner.innerHTML = '<b>מבחן לימודי.</b> אחרי כל תשובה מופיע הסבר: למה היא נכונה, או מה התשובה הנכונה ולמה. בכל שאלה בוחרים פעם אחת, ואין שעון.';
-      ui.paper.appendChild(banner);
-    }
+    if (isLearn(test)) ui.paper.appendChild(modeBanner(learnOn));
     ui.paper.appendChild(built.root);
-    document.body.classList.toggle('learn', isLearn(test));
-    ui.title.textContent = 'מבחן ' + G.parseTestId(test.id).num + ' · ' + SHORT[trackOf(test).key] + (isLearn(test) ? ' · לימודי' : '');
+    document.body.classList.toggle('learn', learnOn);
+    ui.title.textContent = 'מבחן ' + G.parseTestId(test.id).num + ' · ' + SHORT[trackOf(test).key] + (learnOn ? ' · לימוד' : '');
     ui.back.title = 'מבחני ' + trackOf(test).grade + ' · ' + trackOf(test).stage;
     ui.submit2.hidden = false;
     ui.submit.textContent = 'סיום ובדיקה';
@@ -225,6 +231,28 @@
     ui.runner.hidden = false;
     updateProgress();
     window.scrollTo(0, 0);
+  }
+
+  // the mode line at the top of a test with explanations, with a button to the other mode
+  function modeBanner(learnOn) {
+    const banner = document.createElement('div');
+    banner.className = 'learn-banner' + (learnOn ? '' : ' test-mode');
+    banner.innerHTML = learnOn
+      ? '<p><b>מצב לימוד:</b> אחרי כל תשובה מופיע הסבר – למה היא נכונה, או מה התשובה הנכונה ולמה. בוחרים פעם אחת בכל שאלה, ואין שעון.</p>' +
+        '<button type="button" class="mode-switch" data-mode="' + MODE_TEST + '">לעבור למצב מבחן (שעון, בדיקה בסוף)</button>'
+      : '<p><b>מצב מבחן:</b> כמו במבחן האמיתי – שעון, והבדיקה וההסברים בסוף.</p>' +
+        '<button type="button" class="mode-switch" data-mode="' + MODE_LEARN + '">לעבור למצב לימוד (הסבר אחרי כל תשובה)</button>';
+    return banner;
+  }
+
+  // switching mode starts the test over in the other mode
+  function switchMode(mode) {
+    if (!current) return;
+    const answered = current.items.some((it) => it.response != null && String(it.response).trim() !== '');
+    if (answered && !confirm('המעבר מתחיל את המבחן מההתחלה, והתשובות יימחקו. להמשיך?')) return;
+    const id = current.test.id;
+    try { localStorage.setItem(storeKey(id), JSON.stringify({ mode })); } catch (e) { /* private mode */ }
+    startTest(id);
   }
 
   function setResponse(item, value, persist = true) {
@@ -395,6 +423,8 @@
 
   // ---------- events ----------
   ui.paper.addEventListener('click', (e) => {
+    const sw = e.target.closest('.mode-switch');
+    if (sw) { switchMode(sw.dataset.mode); return; }
     const li = e.target.closest(OPTION);
     const q = li && li.closest(QUESTION);
     if (!q || !current || current.submitted) return; // options inside a worked example are not questions
@@ -442,7 +472,9 @@
     ui.menu.open = false;
     if (!current || !confirm('להתחיל את המבחן מההתחלה? התשובות יימחקו.')) return;
     const id = current.test.id;
+    const mode = current.mode;
     clear(id);
+    if (mode === MODE_TEST && isLearn(current.test)) { try { localStorage.setItem(storeKey(id), JSON.stringify({ mode })); } catch (e) { /* ignore */ } }
     ui.submit.disabled = false;
     startTest(id);
   });

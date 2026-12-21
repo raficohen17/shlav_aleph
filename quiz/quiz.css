@@ -266,3 +266,9 @@ body.learn #timer,body.learn .menu .instant{display:none}
 @keyframes lf-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .learn-fb .lf.was-wrong .lf-head{color:var(--bad)}
 .learn-fb .lf.was-wrong{border-inline-start-color:var(--bad)}
+/* mode line: learning (explanation after every answer) / test (timer, checking at the end) */
+.learn-banner{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.learn-banner p{margin:0;flex:1 1 260px}
+.learn-banner.test-mode{background:var(--surface);border-inline-start-color:var(--line)}
+.mode-switch{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--t,var(--accent));background:var(--surface);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.mode-switch:hover{background:var(--t-soft,var(--accent-soft))}
