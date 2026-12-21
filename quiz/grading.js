@@ -140,6 +140,24 @@
   }
 
   /** Full name of a test: "כיתה ג' · שלב ב' · מבחן 2". */
+  /** A learning-mode explanation as HTML: markup is escaped, and [[35 + 28 = 63]] reads left to right. */
+  function richText(text) {
+    const esc = String(text || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    return esc.replace(/\[\[(.+?)\]\]/g, '<bdi dir="ltr">$1</bdi>');
+  }
+
+  /**
+   * Feedback for option `chosen` (1–4) of a learning-mode question {key, options, tip}:
+   * ok, the chosen option's explanation, and (when wrong) the right option's number and explanation.
+   */
+  function learnFeedback(learn, chosen) {
+    const ok = chosen === learn.key;
+    return {
+      ok, chosen, why: learn.options[chosen - 1] || '',
+      key: learn.key, right: ok ? '' : learn.options[learn.key - 1] || '', tip: learn.tip || '',
+    };
+  }
+
   function testLabel(id) {
     const p = parseTestId(id);
     return p ? p.track.grade + ' · ' + p.track.stage + ' · מבחן ' + p.num : 'מבחן ' + id;
@@ -161,7 +179,7 @@
 
   const api = {
     normalizeText, parseNumber, parseTime, parseRule, expectedAnswer, isCorrect, formatTime,
-    TRACKS, parseTestId, testIdFromFile, testLabel, partLabel, LETTERS,
+    TRACKS, parseTestId, testIdFromFile, testLabel, partLabel, LETTERS, richText, learnFeedback,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.ShlavGrading = api;

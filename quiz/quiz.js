@@ -12,6 +12,8 @@
   const $ = (sel, el = document) => el.querySelector(sel);
   const trackOf = (test) => (G.parseTestId(test.id) || { track: G.TRACKS[0] }).track;
   const limitOf = (test) => (trackOf(test).minutes ? trackOf(test).minutes * 60 : Infinity);
+  // a learning test explains every option right after it is chosen (explanations in docs/learning/<id>.json)
+  const isLearn = (test) => Array.isArray(test.learn);
 
   const ui = {
     picker: $('#picker'), list: $('#test-list'), runner: $('#runner'), paper: $('#paper'),
@@ -39,6 +41,22 @@
   function clear(id) { try { localStorage.removeItem(storeKey(id)); } catch (e) { /* ignore */ } }
 
   // ---------- picker ----------
+  // one test card; returns the saved progress so the picker can offer "continue"
+  function pickCard(t, track) {
+    const saved = load(t.id);
+    const li = document.createElement('li');
+    li.className = 'pick';
+    li.dataset.t = track;
+    const n = saved && Array.isArray(saved.answers) ? saved.answers.filter((x) => x != null && String(x).trim() !== '').length : 0;
+    const status = !saved ? '' : saved.submitted ? '<span class="pick-status done">✓ נבדק</span>' : n ? '<span class="pick-status">' + n + '/' + t.questions + ' בהתקדמות</span>' : '';
+    li.innerHTML =
+      '<a class="pick-btn' + (isLearn(t) ? ' learn' : '') + '" href="#test-' + t.id + '"><span class="pick-num">מבחן ' + G.parseTestId(t.id).num +
+      (isLearn(t) ? ' <span class="learn-tag">לימודי</span>' : '') + '</span>' +
+      '<span class="pick-meta">' + t.questions + ' שאלות</span>' + status + '</a>';
+    ui.list.appendChild(li);
+    return saved && !saved.submitted && n ? saved : null;
+  }
+
   // onlyTrack: a track key from "#track-<key>" shows that track alone
   function renderPicker(onlyTrack) {
     ui.list.innerHTML = '';
@@ -52,18 +70,22 @@
       head.id = 'track-' + tr.key;
       head.innerHTML = '<h2>' + tr.grade + ' · ' + tr.stage + '</h2>';
       ui.list.appendChild(head);
-      tests.forEach((t) => {
-        const saved = load(t.id);
-        const li = document.createElement('li');
-        li.className = 'pick';
-        li.dataset.t = tr.key;
-        const n = saved && Array.isArray(saved.answers) ? saved.answers.filter((x) => x != null && String(x).trim() !== '').length : 0;
-        const status = !saved ? '' : saved.submitted ? '<span class="pick-status done">✓ נבדק</span>' : n ? '<span class="pick-status">' + n + '/' + t.questions + ' בהתקדמות</span>' : '';
-        if (saved && !saved.submitted && n && (!resume || saved.startedAt > resume.at)) resume = { at: saved.startedAt, t };
-        li.innerHTML =
-          '<a class="pick-btn" href="#test-' + t.id + '"><span class="pick-num">מבחן ' + G.parseTestId(t.id).num + '</span>' +
-          '<span class="pick-meta">' + t.questions + ' שאלות</span>' + status + '</a>';
-        ui.list.appendChild(li);
+      // learning tests first, under their own label, when the track has any
+      const groups = tests.some(isLearn)
+        ? [['מבחני לימוד', 'הסבר מיד אחרי כל תשובה', tests.filter(isLearn)], ['מבחני תרגול', 'הבדיקה בסוף, כמו במבחן האמיתי', tests.filter((t) => !isLearn(t))]]
+        : [[null, null, tests]];
+      groups.forEach(([label, note, list]) => {
+        if (label) {
+          const sub = document.createElement('li');
+          sub.className = 'pick-sub';
+          sub.dataset.t = tr.key;
+          sub.innerHTML = '<h3>' + label + '</h3><span>' + note + '</span>';
+          ui.list.appendChild(sub);
+        }
+        list.forEach((t) => {
+          const open = pickCard(t, tr.key);
+          if (open && (!resume || open.startedAt > resume.at)) resume = { at: open.startedAt, t };
+        });
       });
     });
     ui.resume.hidden = !resume;
@@ -169,9 +191,17 @@
       startedAt: saved && !saved.submitted && saved.elapsed != null ? Date.now() - saved.elapsed * 1000 : saved && saved.startedAt ? saved.startedAt : Date.now(),
       elapsed: saved && saved.elapsed ? saved.elapsed : null,
     };
+    if (isLearn(test)) built.items.forEach((it, i) => { it.learn = test.learn[i]; });
     ui.paper.innerHTML = '';
+    if (isLearn(test)) {
+      const banner = document.createElement('p');
+      banner.className = 'learn-banner';
+      banner.innerHTML = '<b>מבחן לימודי.</b> אחרי כל תשובה מופיע הסבר: למה היא נכונה, או מה התשובה הנכונה ולמה. בכל שאלה בוחרים פעם אחת, ואין שעון.';
+      ui.paper.appendChild(banner);
+    }
     ui.paper.appendChild(built.root);
-    ui.title.textContent = 'מבחן ' + G.parseTestId(test.id).num + ' · ' + SHORT[trackOf(test).key];
+    document.body.classList.toggle('learn', isLearn(test));
+    ui.title.textContent = 'מבחן ' + G.parseTestId(test.id).num + ' · ' + SHORT[trackOf(test).key] + (isLearn(test) ? ' · לימודי' : '');
     ui.back.title = 'מבחני ' + trackOf(test).grade + ' · ' + trackOf(test).stage;
     ui.submit2.hidden = false;
     ui.submit.textContent = 'סיום ובדיקה';
@@ -186,7 +216,10 @@
       saved.answers.forEach((r, i) => { if (r != null && current.items[i]) setResponse(current.items[i], r, false); });
     }
     if (saved && saved.submitted) grade(false);
-    else { save(); startTimer(); }
+    else {
+      current.items.forEach((it) => { if (it.learn && it.response != null && String(it.response).trim() !== '') showFeedback(it); });
+      save(); startTimer();
+    }
 
     ui.picker.hidden = true;
     ui.runner.hidden = false;
@@ -208,7 +241,7 @@
     if (persist) {
       save();
       updateProgress();
-      if (ui.instant.checked && !current.submitted) showFeedback(item);
+      if ((ui.instant.checked || item.learn) && !current.submitted) showFeedback(item);
     }
   }
 
@@ -236,7 +269,48 @@
   }
 
   // ---------- grading ----------
+  // learning test: why the chosen option is right, or why not plus the right one; then a tip
+  function showLearnFeedback(item) {
+    if (item.input) return showLearnTyped(item);
+    const chosen = G.LETTERS.indexOf(item.response) + 1;
+    const f = G.learnFeedback(item.learn, chosen);
+    item.el.classList.toggle('is-right', f.ok);
+    item.el.classList.toggle('is-wrong', !f.ok);
+    item.el.classList.add('locked');
+    item.el.querySelectorAll(OPTION).forEach((li) => {
+      li.classList.toggle('correct', li.dataset.letter === G.LETTERS[f.key - 1]);
+    });
+    let fb = item.el.querySelector('.feedback');
+    if (!fb) { fb = document.createElement('div'); fb.className = 'feedback learn-fb'; fb.setAttribute('role', 'status'); item.el.appendChild(fb); }
+    const block = (head, cls, body) => '<div class="lf ' + cls + '"><p class="lf-head">' + head + '</p><p>' + G.richText(body) + '</p></div>';
+    // stage A prints its options as א–ד, the other tracks as 1–4
+    const name = (n) => (trackOf(current.test).key === 'g2a' ? G.LETTERS[n - 1] : String(n));
+    fb.innerHTML =
+      (!chosen ? block('— לא ענית. התשובה הנכונה: ' + name(f.key), 'right', item.learn.options[f.key - 1])
+        : f.ok ? block('✓ נכון! תשובה ' + name(f.key), 'right', f.why)
+          : block('✗ לא בדיוק. בחרת ' + name(chosen) + ':', 'wrong', f.why) + block('התשובה הנכונה: ' + name(f.key), 'right', f.right)) +
+      (f.tip ? '<p class="lf-tip"><b>טיפ:</b> ' + G.richText(f.tip) + '</p>' : '');
+    return f.ok;
+  }
+
+  // learning test, typed answer: right or not, then how to get the answer, then a tip
+  function showLearnTyped(item) {
+    const typed = item.response != null && String(item.response).trim() !== '';
+    const ok = typed && G.isCorrect(item.expected, item.response);
+    item.el.classList.toggle('is-right', ok);
+    item.el.classList.toggle('is-wrong', !ok);
+    item.el.classList.add('locked');
+    item.input.readOnly = true;
+    let fb = item.el.querySelector('.feedback');
+    if (!fb) { fb = document.createElement('div'); fb.className = 'feedback learn-fb'; fb.setAttribute('role', 'status'); item.el.appendChild(fb); }
+    const head = ok ? '✓ נכון!' : (typed ? '✗ לא בדיוק. ' : '— לא ענית. ') + 'התשובה: ' + escapeHtml(item.expected.display);
+    fb.innerHTML = '<div class="lf right' + (ok ? '' : ' was-wrong') + '"><p class="lf-head">' + head + '</p><p>' + G.richText(item.learn.answer) + '</p></div>' +
+      (item.learn.tip ? '<p class="lf-tip"><b>טיפ:</b> ' + G.richText(item.learn.tip) + '</p>' : '');
+    return ok;
+  }
+
   function showFeedback(item) {
+    if (item.learn) return showLearnFeedback(item);
     const ok = G.isCorrect(item.expected, item.response);
     item.el.classList.toggle('is-right', ok);
     item.el.classList.toggle('is-wrong', !ok);
@@ -325,7 +399,12 @@
     const q = li && li.closest(QUESTION);
     if (!q || !current || current.submitted) return; // options inside a worked example are not questions
     const item = current.items[Number(q.dataset.idx)];
+    if (item.learn && item.response != null) return; // a learning question keeps its first choice
     setResponse(item, li.dataset.letter);
+    if (item.learn) {
+      const fb = item.el.querySelector('.feedback');
+      if (fb && fb.getBoundingClientRect().bottom > window.innerHeight) fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
   });
   ui.paper.addEventListener('keydown', (e) => {
     const li = e.target.closest && e.target.closest(OPTION);
@@ -339,8 +418,9 @@
     updateProgress();
   });
   ui.paper.addEventListener('change', (e) => {
-    if (!e.target.classList.contains('answer-input') || !current || !ui.instant.checked || current.submitted) return;
-    showFeedback(current.items[Number(e.target.closest('.q').dataset.idx)]);
+    if (!e.target.classList.contains('answer-input') || !current || current.submitted) return;
+    const item = current.items[Number(e.target.closest('.q').dataset.idx)];
+    if (item.learn ? String(item.response || '').trim() !== '' : ui.instant.checked) showFeedback(item);
   });
 
   ui.submit2.addEventListener('click', () => ui.submit.click());
@@ -373,7 +453,7 @@
     current = null;
     ui.runner.hidden = true;
     ui.picker.hidden = false;
-    document.body.classList.remove('running');
+    document.body.classList.remove('running', 'learn');
     delete document.body.dataset.t;
     ui.submit.disabled = false;
     renderPicker(onlyTrack);

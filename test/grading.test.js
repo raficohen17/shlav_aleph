@@ -138,3 +138,36 @@ test('all tests have a gradable answer key', () => {
     });
   }
 });
+
+test('richText escapes markup and keeps arithmetic left to right', () => {
+  assert.equal(g.richText('a <b> & [[35 + 28 = 63]]'), 'a &lt;b&gt; &amp; <bdi dir="ltr">35 + 28 = 63</bdi>');
+  assert.equal(g.richText('[[1 + 1]] ו-[[2 + 2]]'), '<bdi dir="ltr">1 + 1</bdi> ו-<bdi dir="ltr">2 + 2</bdi>');
+  assert.equal(g.richText(''), '');
+});
+
+test('learnFeedback: right choice explains itself, wrong choice adds the key', () => {
+  const learn = { key: 2, options: ['w1', 'r2', 'w3', 'w4'], tip: 't' };
+  assert.deepEqual(g.learnFeedback(learn, 2), { ok: true, chosen: 2, why: 'r2', key: 2, right: '', tip: 't' });
+  assert.deepEqual(g.learnFeedback(learn, 4), { ok: false, chosen: 4, why: 'w4', key: 2, right: 'r2', tip: 't' });
+});
+
+// Learning-mode explanations bundled in quiz/tests-data.js: one per option, key = the test's key.
+test('bundled learning explanations match their tests', () => {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'quiz', 'tests-data.js'), 'utf8');
+  const tests = JSON.parse(src.slice(src.indexOf('['), src.lastIndexOf(']') + 1));
+  tests.filter((t) => t.learn).forEach((t) => {
+    assert.equal(t.learn.length, t.questions, t.id + ': one explanation set per question');
+    const key = t.html.split(/class="answers[ "]/)[1];
+    // the key option as 1-4: a leading digit (stage B, grade 6) or letter א-ד (stage A)
+    const rows = [...key.matchAll(/<tr><td>[^<]*<\/td><td>([\s\S]*?)<\/td>/g)].map((m) => {
+      const k = /^\s*([1-4]|[אבגד](?![\u05d0-\u05ea]))/.exec(m[1].replace(/<[^>]+>/g, '').replace(/[\u0591-\u05C7]/g, ''));
+      return k ? ('אבגד'.indexOf(k[1]) + 1 || Number(k[1])) : null;
+    });
+    t.learn.forEach((l, i) => {
+      assert.ok(l.tip, `${t.id} #${i}: tip`);
+      if (!l.options.length) { assert.ok(l.answer, `${t.id} #${i}: typed answer explained`); return; }
+      assert.equal(l.key, rows[i], `${t.id} #${i}: key`);
+      assert.equal(l.options.length, 4, `${t.id} #${i}: 4 explanations`);
+    });
+  });
+});

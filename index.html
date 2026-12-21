@@ -171,6 +171,10 @@ h2[id]{scroll-margin-top:76px}
 .t-meta{color:var(--ink);opacity:1;padding-inline-end:22px}
 section[data-t] .card{border-top:1px solid var(--line)}
 section[data-t] .sec-lead a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--t);text-decoration:none;border-bottom:2px solid color-mix(in srgb,var(--t) 35%,transparent);min-height:36px}
+/* learning tests (quiz with an explanation after every choice) */
+.learn-tag{display:inline-block;vertical-align:middle;font-family:var(--f-ui,inherit);font-size:.75rem;font-weight:700;line-height:1.5;padding:0 8px;border-radius:999px;background:var(--t,var(--accent));color:var(--surface)}
+.card.learn{background:var(--t-soft,var(--accent-soft))}
+.learn-note{margin:4px 0 12px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -217,9 +221,10 @@ section[data-t] .sec-lead a{display:inline-flex;align-items:center;min-height:44
     <dl class="facts"><div><dt>מי</dt><dd>כל תלמידי כיתה ב׳</dd></div><div><dt>איפה ומתי</dt><dd>בבית הספר, בדצמבר</dd></div><div><dt>מה במבחן</dt><dd>כ-30 שאלות: הבנת הנקרא וחשבון</dd></div><div><dt>זמן</dt><dd>כ-40 דקות · טקסט מנוקד</dd></div></dl>
     <details class="more"><summary>מה בדיוק במבחן?</summary><ul><li><strong>חלק ראשון – הבנת הנקרא:</strong> 2 קטעים (מידעי/הוראות + סיפור), 12 שאלות.</li>
       <li><strong>חלק שני – חשבון:</strong> תרגילים (כולל חילוק), מספר חסר ואי-שוויונות, 4 בעיות מילוליות, חידות ציורים, תרגילי משולשים (∆ = ספרה חסרה).</li></ul></details>
+    <p class="learn-note"><span class="learn-tag">לימודי</span> במבחנים 1–2 אונליין מופיע הסבר מיד אחרי כל תשובה: למה היא נכונה, או מה התשובה הנכונה ולמה. כדאי להתחיל בהם.</p>
     <ul class="tests">
-    <li class="card"><span class="num">מבחן 1</span><h3>הדולפין · שאלה אחת קטנה</h3><p>כינוי גוף, כותרת, סדר אירועים · שעון, שרשרת השוואות, פי כמה</p><div class="btns"><a class="btn" href="quiz.html#test-1">פתרון אונליין</a><a class="btn ghost" href="pdf/test_1.pdf">PDF להדפסה</a></div></li>
-    <li class="card"><span class="num">מבחן 2</span><h3>קורי העכביש · מה מסתתר במחסן?</h3><p>סיפור עם תפנית, השלמה פתוחה · חשבתי על מספר, מטבעות, סדרה מתחלפת</p><div class="btns"><a class="btn" href="quiz.html#test-2">פתרון אונליין</a><a class="btn ghost" href="pdf/test_2.pdf">PDF להדפסה</a></div></li>
+    <li class="card learn"><span class="num">מבחן 1 <span class="learn-tag">לימודי</span></span><h3>הדולפין · שאלה אחת קטנה</h3><p>כינוי גוף, כותרת, סדר אירועים · שעון, שרשרת השוואות, פי כמה</p><div class="btns"><a class="btn" href="quiz.html#test-1">פתרון אונליין</a><a class="btn ghost" href="pdf/test_1.pdf">PDF להדפסה</a></div></li>
+    <li class="card learn"><span class="num">מבחן 2 <span class="learn-tag">לימודי</span></span><h3>קורי העכביש · מה מסתתר במחסן?</h3><p>סיפור עם תפנית, השלמה פתוחה · חשבתי על מספר, מטבעות, סדרה מתחלפת</p><div class="btns"><a class="btn" href="quiz.html#test-2">פתרון אונליין</a><a class="btn ghost" href="pdf/test_2.pdf">PDF להדפסה</a></div></li>
     <li class="card"><span class="num">מבחן 3</span><h3>שעועית בצנצנת · אלון רוצה כלב</h3><p>טקסט הוראות, שאלת יישום · שרשרת כפלית, יחס, סדרה יורדת, סימן חסר</p><div class="btns"><a class="btn" href="quiz.html#test-3">פתרון אונליין</a><a class="btn ghost" href="pdf/test_3.pdf">PDF להדפסה</a></div></li>
     <li class="card"><span class="num">מבחן 4</span><h3>פינגוין הקיסר · יום ההולדת של שירן</h3><p>"מה אפשר ללמוד משורות", תפנית · מינימום מטבעות, הקטן מבין ארבעה, העברה</p><div class="btns"><a class="btn" href="quiz.html#test-4">פתרון אונליין</a><a class="btn ghost" href="pdf/test_4.pdf">PDF להדפסה</a></div></li>
     <li class="card"><span class="num">מבחן 5</span><h3>שיניים בריאות · היום הראשון של רותם</h3><p>טקסט המלצות, סדר אירועים · מאזניים, יחס, שעון, חשבתי על מספר</p><div class="btns"><a class="btn" href="quiz.html#test-5">פתרון אונליין</a><a class="btn ghost" href="pdf/test_5.pdf">PDF להדפסה</a></div></li>
@@ -234,9 +239,10 @@ section[data-t] .sec-lead a{display:inline-flex;align-items:center;min-height:44
     <p class="sec-lead"><a href="quiz.html#track-g2b">כל המבחנים אונליין ←</a></p>
     <dl class="facts"><div><dt>מי</dt><dd>כ-15% מכיתה ב׳, לפי תוצאות שלב א׳</dd></div><div><dt>איפה ומתי</dt><dd>במרכז בחינה, מרץ–אפריל</dd></div><div><dt>מה במבחן</dt><dd>46 שאלות ב-6 חלקים: מילים, משפטים, בעיות, צורות, סדרות</dd></div><div><dt>תשובות</dt><dd>4 אפשרויות, מסמנים X · טקסט מנוקד</dd></div></dl>
     <details class="more"><summary>מה בדיוק במבחן?</summary><ul><li><strong>6 חלקים, 46 שאלות</strong>, בכל אחת 4 תשובות ממוספרות (מסמנים X במשבצת). כל חלק נפתח בדוגמה פתורה.</li><li>1 – מה הקשר בין המילים (אנלוגיות) · 2 – המילים החסרות במשפט · 3 – בעיות מילוליות · 4 – המספר החסר בצורה · 5 – הצורה הבאה (סדרות, מטריצות, שטיחים) · 6 – סדרות מספרים, הסקה, סידור ויוצא דופן.</li></ul></details>
+    <p class="learn-note"><span class="learn-tag">לימודי</span> במבחנים 1–2 אונליין מופיע הסבר מיד אחרי כל תשובה: למה היא נכונה, או מה התשובה הנכונה ולמה. כדאי להתחיל בהם.</p>
     <ul class="tests compact">
-    <li class="card mini"><span class="num">מבחן 1</span><div class="btns"><a class="btn" href="quiz.html#test-b1">אונליין</a><a class="btn ghost" href="pdf/test_b1.pdf">PDF</a></div></li>
-    <li class="card mini"><span class="num">מבחן 2</span><div class="btns"><a class="btn" href="quiz.html#test-b2">אונליין</a><a class="btn ghost" href="pdf/test_b2.pdf">PDF</a></div></li>
+    <li class="card mini learn"><span class="num">מבחן 1 <span class="learn-tag">לימודי</span></span><div class="btns"><a class="btn" href="quiz.html#test-b1">אונליין</a><a class="btn ghost" href="pdf/test_b1.pdf">PDF</a></div></li>
+    <li class="card mini learn"><span class="num">מבחן 2 <span class="learn-tag">לימודי</span></span><div class="btns"><a class="btn" href="quiz.html#test-b2">אונליין</a><a class="btn ghost" href="pdf/test_b2.pdf">PDF</a></div></li>
     <li class="card mini"><span class="num">מבחן 3</span><div class="btns"><a class="btn" href="quiz.html#test-b3">אונליין</a><a class="btn ghost" href="pdf/test_b3.pdf">PDF</a></div></li>
     <li class="card mini"><span class="num">מבחן 4</span><div class="btns"><a class="btn" href="quiz.html#test-b4">אונליין</a><a class="btn ghost" href="pdf/test_b4.pdf">PDF</a></div></li>
     <li class="card mini"><span class="num">מבחן 5</span><div class="btns"><a class="btn" href="quiz.html#test-b5">אונליין</a><a class="btn ghost" href="pdf/test_b5.pdf">PDF</a></div></li>
@@ -251,9 +257,10 @@ section[data-t] .sec-lead a{display:inline-flex;align-items:center;min-height:44
     <p class="sec-lead"><a href="quiz.html#track-g3b">כל המבחנים אונליין ←</a></p>
     <dl class="facts"><div><dt>מי</dt><dd>ילדי כיתה ג׳ שההורים רשמו בפורטל ההורים (המשרד ממליץ להיבחן בכיתה ג׳)</dd></div><div><dt>איפה</dt><dd>ישר לשלב ב׳, במרכז בחינה</dd></div><div><dt>מה במבחן</dt><dd>46 שאלות ב-6 חלקים כמו בכיתה ב׳, ברמה של כיתה ג׳: מספרים עד 1,000, שני כללים בצורות</dd></div><div><dt>תשובות</dt><dd>4 אפשרויות · ניקוד חלקי</dd></div></dl>
     <details class="more"><summary>מה בדיוק במבחן?</summary><ul><li><strong>6 חלקים, 46 שאלות</strong>, בכל אחת 4 תשובות ממוספרות (מסמנים X במשבצת). כל חלק נפתח בדוגמה פתורה.</li><li>1 – מה הקשר בין המילים (אנלוגיות) · 2 – המילים החסרות במשפט · 3 – בעיות מילוליות · 4 – המספר החסר בצורה · 5 – הצורה הבאה (סדרות, מטריצות, שטיחים) · 6 – סדרות מספרים, הסקה, סידור ויוצא דופן.</li><li><strong>מה שונה בכיתה ג':</strong> אנלוגיות עם אוצר מילים נדיר וידע עולם (גורי חיות, חומר גלם ← מוצר); משפטים עם עד 3 חסרים ומילות קישור כמו "אִלּוּ", "אַמְנָם…אַךְ", "עֵקֶב"; בעיות עם 2–3 שלבים, שברים ומספרים עד 1,000; צורות עם שני כללים בבת אחת. רוב הטקסט בלי ניקוד – רק מילים נדירות מנוקדות.</li></ul></details>
+    <p class="learn-note"><span class="learn-tag">לימודי</span> במבחנים 1–2 אונליין מופיע הסבר מיד אחרי כל תשובה: למה היא נכונה, או מה התשובה הנכונה ולמה. כדאי להתחיל בהם.</p>
     <ul class="tests compact">
-    <li class="card mini"><span class="num">מבחן 1</span><div class="btns"><a class="btn" href="quiz.html#test-g3b1">אונליין</a><a class="btn ghost" href="pdf/test_g3b1.pdf">PDF</a></div></li>
-    <li class="card mini"><span class="num">מבחן 2</span><div class="btns"><a class="btn" href="quiz.html#test-g3b2">אונליין</a><a class="btn ghost" href="pdf/test_g3b2.pdf">PDF</a></div></li>
+    <li class="card mini learn"><span class="num">מבחן 1 <span class="learn-tag">לימודי</span></span><div class="btns"><a class="btn" href="quiz.html#test-g3b1">אונליין</a><a class="btn ghost" href="pdf/test_g3b1.pdf">PDF</a></div></li>
+    <li class="card mini learn"><span class="num">מבחן 2 <span class="learn-tag">לימודי</span></span><div class="btns"><a class="btn" href="quiz.html#test-g3b2">אונליין</a><a class="btn ghost" href="pdf/test_g3b2.pdf">PDF</a></div></li>
     <li class="card mini"><span class="num">מבחן 3</span><div class="btns"><a class="btn" href="quiz.html#test-g3b3">אונליין</a><a class="btn ghost" href="pdf/test_g3b3.pdf">PDF</a></div></li>
     <li class="card mini"><span class="num">מבחן 4</span><div class="btns"><a class="btn" href="quiz.html#test-g3b4">אונליין</a><a class="btn ghost" href="pdf/test_g3b4.pdf">PDF</a></div></li>
     <li class="card mini"><span class="num">מבחן 5</span><div class="btns"><a class="btn" href="quiz.html#test-g3b5">אונליין</a><a class="btn ghost" href="pdf/test_g3b5.pdf">PDF</a></div></li>
@@ -269,9 +276,10 @@ section[data-t] .sec-lead a{display:inline-flex;align-items:center;min-height:44
     <dl class="facts"><div><dt>מי</dt><dd>כל מי שרוצה כיתת מחוננים בחטיבה – גם מי שכבר למד בכיתת מחוננים</dd></div><div><dt>הרשמה</dt><dd>ההורים, בפורטל ההורים – בתשפ״ז עד 30.11.2026, ‏60 ₪</dd></div><div><dt>מתי</dt><dd>בינואר, על מחשב, 90 דקות</dd></div><div><dt>מה במבחן</dt><dd>60 שאלות ב-6 פרקים · בסדרות וברוב החשבון מקלידים · בלי ניקוד</dd></div></dl>
     <details class="more"><summary>מה בדיוק במבחן?</summary><ul><li><strong>6 פרקים, 60 שאלות, 90 דקות</strong> (כ-15 דקות לפרק). במבחן האמיתי – על מחשב.</li>
       <li>1 – הקשר מילולי: השלמת משפטים עם צירופים שלמים, מילת תפל, המשפט הבא בסיפור · 2 – סדרות (גם עם מספרים שליליים, טבלאות וטבעות) · 3 – אנלוגיות עם קשרים מופשטים · 4 – היגיון: מה נכון בהכרח, סידור, משחק ניחושים, אמת ושקר, קרבה משפחתית · 5 – בעיות בחשבון (אחוזים, מהירות, הספק, פעולות מומצאות) · 6 – צורות עם 2–3 כללים בבת אחת.</li></ul></details>
+    <p class="learn-note"><span class="learn-tag">לימודי</span> במבחנים 1–2 אונליין מופיע הסבר מיד אחרי כל תשובה: למה היא נכונה, או מה התשובה הנכונה ולמה. כדאי להתחיל בהם.</p>
     <ul class="tests compact">
-    <li class="card mini"><span class="num">מבחן 1</span><div class="btns"><a class="btn" href="quiz.html#test-g6t1">אונליין</a><a class="btn ghost" href="pdf/test_g6t1.pdf">PDF</a></div></li>
-    <li class="card mini"><span class="num">מבחן 2</span><div class="btns"><a class="btn" href="quiz.html#test-g6t2">אונליין</a><a class="btn ghost" href="pdf/test_g6t2.pdf">PDF</a></div></li>
+    <li class="card mini learn"><span class="num">מבחן 1 <span class="learn-tag">לימודי</span></span><div class="btns"><a class="btn" href="quiz.html#test-g6t1">אונליין</a><a class="btn ghost" href="pdf/test_g6t1.pdf">PDF</a></div></li>
+    <li class="card mini learn"><span class="num">מבחן 2 <span class="learn-tag">לימודי</span></span><div class="btns"><a class="btn" href="quiz.html#test-g6t2">אונליין</a><a class="btn ghost" href="pdf/test_g6t2.pdf">PDF</a></div></li>
     <li class="card mini"><span class="num">מבחן 3</span><div class="btns"><a class="btn" href="quiz.html#test-g6t3">אונליין</a><a class="btn ghost" href="pdf/test_g6t3.pdf">PDF</a></div></li>
     <li class="card mini"><span class="num">מבחן 4</span><div class="btns"><a class="btn" href="quiz.html#test-g6t4">אונליין</a><a class="btn ghost" href="pdf/test_g6t4.pdf">PDF</a></div></li>
     <li class="card mini"><span class="num">מבחן 5</span><div class="btns"><a class="btn" href="quiz.html#test-g6t5">אונליין</a><a class="btn ghost" href="pdf/test_g6t5.pdf">PDF</a></div></li>
