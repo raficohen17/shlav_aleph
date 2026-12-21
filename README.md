@@ -108,6 +108,8 @@
 
 רשימת המבחנים מחולקת לפי כיתה ושלב; קישור למסלול אחד: `quiz.html#track-g2a` / `#track-g2b` / `#track-g3b` / `#track-g6`, ולמבחן: `quiz.html#test-3` / `#test-b3` / `#test-g3b3` / `#test-g6t3`. בכיתה ו' אפשר להקליד גם מספרים שליליים, עשרוניים ושעות (‎-14, 16.2, 18:50), והשעון מראה את 90 הדקות של המבחן האמיתי.
 
+**מבחני לימוד:** במבחנים שיש להם קובץ `docs/learning/<מבחן>.json` (מבחנים 1–2 בכל מסלול), מופיע הסבר מוכן מראש מיד אחרי כל סימון: למה התשובה נכונה, או למה לא ומה התשובה הנכונה, ועוד טיפ. בכל שאלה בוחרים פעם אחת, ואין שעון. ברשימת המבחנים הם מופיעים בנפרד, עם התגית "לימודי". איך כותבים ובודקים את ההסברים: [docs/learning/WRITING_GUIDE.md](docs/learning/WRITING_GUIDE.md); `scripts/build_quiz_data.py` מכניס אותם לבוחן ונעצר אם הם לא תואמים למבחן.
+
 הכול רץ בדפדפן, בלי שרת: התשובות לא נשלחות לשום מקום ונשמרות רק ב-localStorage של המכשיר. אפשר גם לפתוח את `quiz.html` ישירות מהדיסק.
 
 ## מבנה ה-repo
@@ -117,7 +119,7 @@ quiz/       בוחן מקוון: quiz.js, grading.js, quiz.css, tests-data.js (�
 test/       בדיקות יחידה (node --test)
 pdf/        ה-PDF המוכנים להדפסה
 template/   style.css, מבחן ייחוס, גופן סמלים (OFL)
-scripts/    render.sh (HTML→PDF), build_quiz_data.py, dump.py, dupcheck.py; stage_b/: make_plan.py, originality.py, blind_pages.sh; stage_b_g3/: make_plan_g3.py; stage_g6/: make_plan_g6.py, compare_blind.py, dupscan.py, checks/ (הוכחות פתרון יחיד)
+scripts/    render.sh (HTML→PDF), build_quiz_data.py, dump.py, dupcheck.py; stage_b/: make_plan.py, originality.py, blind_pages.sh; stage_b_g3/: make_plan_g3.py; stage_g6/: make_plan_g6.py, compare_blind.py, dupscan.py, checks/ (הוכחות פתרון יחיד); learning/: dump_items.py, check_learning.py (הסברים למבחני לימוד)
 docs/       שלב א': נושאים וטריקים, מפרט המחולל, הקצאות, כיסוי, בדיקות איכות; stage_b/: אותו דבר לשלב ב'; stage_b_g3/: לכיתה ג'; stage_g6/: לכיתה ו' (כולל HOW_MADE.md וההוראות לסוכנים)
 ```
 

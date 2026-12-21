@@ -10,10 +10,12 @@ Usage: python3 scripts/build_quiz_data.py
 import json
 import pathlib
 import re
+import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TESTS_DIR = ROOT / "tests"
 OUT = ROOT / "quiz" / "tests-data.js"
+LEARN_DIR = ROOT / "docs" / "learning"
 
 
 # test id prefix → (track key, stage), in display order (mirrors TRACKS in quiz/grading.js)
@@ -48,6 +50,22 @@ def count_key_rows(html: str) -> int:
     return len(re.findall(r"<tr><td>", parts[1])) if len(parts) > 1 else 0
 
 
+def learning(test_id: str):
+    """The learning-mode explanations of a test (docs/learning/<id>.json), checked against the test; None if absent."""
+    path = LEARN_DIR / f"{test_id}.json"
+    if not path.exists():
+        return None
+    sys.path.insert(0, str(ROOT / "scripts" / "learning"))
+    from check_learning import problems  # noqa: E402
+    from dump_items import items  # noqa: E402
+
+    data = json.loads(path.read_text(encoding="utf-8"))
+    found = problems(data, items(test_id))
+    if found:
+        raise SystemExit(f"{path.name}: " + "; ".join(found[:5]))
+    return [{"key": it.get("key"), "options": it.get("options", []), "answer": it.get("answer", ""), "tip": it["tip"]} for it in data["items"]]
+
+
 def build() -> list:
     tests = []
     paths = [p for p in TESTS_DIR.glob("test_*.html") if test_key(p)]
@@ -60,6 +78,9 @@ def build() -> list:
             raise SystemExit(f"{path.name}: {q} questions but {rows} answer-key rows")
         item = extract(html)
         item.update({"id": test_id, "stage": stage, "track": track, "pdf": f"pdf/test_{test_id}.pdf", "questions": q})
+        learn = learning(test_id)
+        if learn:
+            item["learn"] = learn
         tests.append(item)
     return tests
 
@@ -73,7 +94,7 @@ def main() -> None:
         f"window.SHLAV_TESTS = {payload};\n",
         encoding="utf-8",
     )
-    print(f"wrote {OUT.relative_to(ROOT)}: " + ", ".join(f"test {t['id']} ({t['questions']} q)" for t in tests))
+    print(f"wrote {OUT.relative_to(ROOT)}: " + ", ".join(f"test {t['id']} ({t['questions']} q{', learning' if t.get('learn') else ''})" for t in tests))
 
 
 if __name__ == "__main__":

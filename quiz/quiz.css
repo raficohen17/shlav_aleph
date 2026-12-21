@@ -224,7 +224,9 @@ button.small.ready{background:var(--t,var(--accent))}
 #paper .fo{border:1.5px solid var(--line);border-radius:14px}
 #paper .fo.chosen{border-color:var(--t,var(--accent));background:var(--t-soft,var(--accent-soft))}
 #paper ol.opts li.correct{border-color:var(--ok);background:var(--ok-soft)}
-.q.is-wrong ol.opts li.chosen:not(.correct){border-color:var(--bad);background:var(--bad-soft)}
+#paper .q.is-wrong ol.opts li.chosen:not(.correct){border-color:var(--bad);background:var(--bad-soft);box-shadow:inset 0 0 0 1px var(--bad)}
+#paper .q.is-wrong .fo.chosen:not(.correct){border-color:var(--bad);background:var(--bad-soft)}
+#paper .q ol.opts li.correct,#paper .q .fo.correct{box-shadow:inset 0 0 0 1px var(--ok)}
 #paper .example ol.opts li{min-height:0;border:0;background:none;padding:2px 8px;margin:2px 0}
 
 /* r12: options aligned with the question, wrapped lines hang under the text */
@@ -239,3 +241,28 @@ button.small.ready{background:var(--t,var(--accent))}
 
 /* r19 */
 .pick-btn{border-top:1px solid var(--line);background:linear-gradient(var(--surface),var(--surface)) padding-box}
+
+/* learning tests: explanation after every choice (docs/learning/) */
+.pick-sub{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:4px}
+.pick-sub h3{margin:0;font-family:var(--f-display);font-weight:600;font-size:1rem;color:var(--t,var(--ink))}
+.pick-sub span{color:var(--muted);font-size:.88rem}
+.learn-tag{display:inline-block;vertical-align:middle;font-family:var(--f-ui);font-size:.75rem;font-weight:700;line-height:1.5;
+  padding:0 8px;border-radius:999px;background:var(--t,var(--accent));color:var(--surface);margin-inline-start:4px}
+.pick-btn.learn{background:linear-gradient(var(--t-soft,var(--accent-soft)),var(--t-soft,var(--accent-soft))) padding-box}
+.learn-banner{margin:14px 0 4px;padding:12px 14px;border-radius:14px;background:var(--t-soft,var(--accent-soft));border-inline-start:4px solid var(--t,var(--accent));line-height:1.6}
+body.learn #timer,body.learn .menu .instant{display:none}
+.learn-fb{margin-top:10px;font-size:1rem;line-height:1.65}
+.learn-fb .lf{padding:10px 12px;border-radius:12px;margin-top:8px;background:var(--surface);border:1px solid var(--line)}
+.learn-fb .lf p{margin:0}
+.learn-fb .lf-head{font-weight:700;margin-bottom:2px}
+.learn-fb .lf.right{border-inline-start:4px solid var(--ok)}
+.learn-fb .lf.right .lf-head{color:var(--ok)}
+.learn-fb .lf.wrong{border-inline-start:4px solid var(--bad)}
+.learn-fb .lf.wrong .lf-head{color:var(--bad)}
+.learn-fb .lf-tip{margin:8px 0 0;color:var(--muted)}
+.learn-fb .lf-tip b{color:var(--ink)}
+.learn-fb bdi{white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){.learn-fb{animation:lf-in .2s ease-out}}
+@keyframes lf-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.learn-fb .lf.was-wrong .lf-head{color:var(--bad)}
+.learn-fb .lf.was-wrong{border-inline-start-color:var(--bad)}
